@@ -26,7 +26,7 @@
   <meta property="og:url" content="https://TheTreeServicellc.com/">
   <meta property="og:title" content="Tree Removal &amp; Trimming Biloxi | Gulfport Arborist – The Tree Service, LLC">
   <meta property="og:description" content=". Safe tree removal, trimming, stump grinding &amp; storm cleanup across the Mississippi Gulf Coast. Free quotes &amp; tree health evaluations. Call (228) 365-5787.">
-  <meta property="og:image" content="https://TheTreeServicellc.com/logo-option-1.png">
+  <meta property="og:image" content="https://TheTreeServicellc.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Tree Service, LLC – Arborist on the Mississippi Gulf Coast">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tree Removal &amp; Trimming Biloxi | Gulfport Arborist – The Tree Service, LLC">
   <meta name="twitter:description" content="tree removal, trimming &amp; storm cleanup on the MS Gulf Coast. Free quotes &amp; health evaluations. Call (228) 365-5787.">
-  <meta name="twitter:image" content="https://TheTreeServicellc.com/logo-option-1.png">
+  <meta name="twitter:image" content="https://TheTreeServicellc.com/og-image.jpg">
   <meta name="twitter:image:alt" content="The Tree Service, LLC – Arborist">
 
   <!-- Theme & Mobile -->
@@ -73,16 +73,13 @@
         "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
         "@id": "https://TheTreeServicellc.com/#business",
         "name": "The Tree Service, LLC",
-        "alternateName": ["Johns BMB Tree Service", "The Tree Service, LLC Service", "BMB Tree Service"],
+        "alternateName": ["The Tree Service"],
         "image": [
-          "https://TheTreeServicellc.com/logo-option-1.png",
-          "https://TheTreeServicellc.com/TreePics1.jpg",
-          "https://TheTreeServicellc.com/TreePics2.jpg",
-          "https://TheTreeServicellc.com/TreePics3.jpg"
+          "https://TheTreeServicellc.com/logo-512.png"
         ],
         "logo": {
           "@type": "ImageObject",
-          "url": "https://TheTreeServicellc.com/logo-option-1.png",
+          "url": "https://TheTreeServicellc.com/logo-512.png",
           "width": 512,
           "height": 512
         },
@@ -141,15 +138,6 @@
           {"@type": "AdministrativeArea", "name": "Hancock County"},
           {"@type": "AdministrativeArea", "name": "Jackson County"}
         ],
-        "sameAs": [
-          "https://www.facebook.com/people/Johns-Tree-Service/61594230819675/"
-        ],
-        "founder": {
-          "@type": "Person",
-          "name": "John",
-          "jobTitle": "Owner / Arborist",
-          "description": "Combat Veteran"
-        },
         "knowsAbout": [
           "Tree Removal",
           "Tree Trimming",
@@ -170,20 +158,14 @@
         "review": [
           {
             "@type": "Review",
-            "author": {"@type": "Person", "name": "Homeowner, Biloxi"},
-            "reviewBody": "John and his team removed a massive oak that was threatening our house after the last storm. Professional, careful, and cleaned everything up. Highly recommend.",
+            "author": {"@type": "Person", "name": "Google reviewer"},
+            "reviewBody": "I'm thoroughly impressed with the professionalism and expertise shown by The Tree Service, LLCs.",
             "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
           },
           {
             "@type": "Review",
-            "author": {"@type": "Person", "name": "Homeowner, Ocean Springs"},
-            "reviewBody": "Fair price, showed up on time, and did exactly what they said. The free health evaluation was a nice touch.",
-            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-          },
-          {
-            "@type": "Review",
-            "author": {"@type": "Person", "name": "Homeowner, Gulfport"},
-            "reviewBody": "and it shows. Honest work and great communication throughout.",
+            "author": {"@type": "Person", "name": "Google reviewer"},
+            "reviewBody": "Did an excellent job with removing the pine trees and clean up.",
             "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
           }
         ],
@@ -267,8 +249,8 @@
   <style>
     :root {
       --green-dark: #0b0b0b;
-      --green: #84d60a;
-      --gold-accent: #f86808;
+      --green: #9ce40c;
+      --gold-accent: #fc6c0c;
       --cream: #f4f4f2;
       --text: #1a1a1a;
       --white: #ffffff;
@@ -423,12 +405,12 @@
       text-align: center;
       transition: background 0.2s, transform 0.15s;
     }
-    .btn:hover { background: #6fb808; transform: translateY(-1px); }
+    .btn:hover { background: #86c80a; transform: translateY(-1px); }
     .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .btn-gold { background: var(--gold-accent); color: #000; }
     .btn-gold:hover { background: #d95a05; }
-    .btn-sms { background: #84d60a; color: #0b0b0b; }
-    .btn-sms:hover { background: #6fb808; }
+    .btn-sms { background: #9ce40c; color: #0b0b0b; }
+    .btn-sms:hover { background: #86c80a; }
     .btn-outline {
       background: transparent;
       border: 2px solid #0b0b0b;
@@ -582,18 +564,6 @@
     }
     .review-badge .stars { color: #b04400; letter-spacing: 2px; }
 
-    .axe-float {
-      position: fixed;
-      bottom: 5.5rem;
-      right: 1.2rem;
-      z-index: 998;
-      width: 90px;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      transition: transform 0.2s ease;
-    }
-    .axe-float:hover { transform: scale(1.06); }
 
     .sticky-cta {
       position: fixed;
@@ -655,12 +625,10 @@
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
       .sticky-cta { display: none; }
-      .axe-float { bottom: 1.5rem; width: 100px; }
     }
     @media (max-width: 700px) {
       .slider-container { height: 220px; }
       .custom-form { grid-template-columns: 1fr; }
-      .axe-float { width: 80px; bottom: 5.2rem; right: 0.8rem; }
     }
 
     .video-grid {
@@ -724,7 +692,7 @@
       width: 64px;
       height: 44px;
       background: rgba(11, 11, 11, 0.92);
-      border: 2px solid #f86808;
+      border: 2px solid #fc6c0c;
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -878,88 +846,7 @@
       color: #ffffff;
       padding: 1.75rem 1rem 2.25rem;
       text-align: center;
-      border-bottom: 4px solid #f86808;
-    }
-    .tts-logo-carousel-wrap {
-      position: relative;
-      max-width: 520px;
-      margin: 0 auto 1.25rem;
-    }
-    .tts-logo-carousel {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      border-radius: 16px;
-      background: #050505;
-    }
-    .tts-logo-carousel::-webkit-scrollbar { display: none; }
-    .tts-logo-slide {
-      flex: 0 0 100%;
-      scroll-snap-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5rem;
-      box-sizing: border-box;
-    }
-    .tts-logo-slide img {
-      width: min(360px, 82vw);
-      height: auto;
-      max-height: 340px;
-      object-fit: contain;
-      border-radius: 14px;
-      display: block;
-      margin: 0 auto;
-    }
-    .tts-logo-caption {
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
-      color: #f86808;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .tts-logo-nav-btn {
-      position: absolute;
-      top: 45%;
-      transform: translateY(-50%);
-      background: rgba(11, 11, 11, 0.9);
-      color: #ffffff;
-      border: 1px solid #f86808;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-    }
-    .tts-logo-nav-btn.prev { left: 0.25rem; }
-    .tts-logo-nav-btn.next { right: 0.25rem; }
-    .tts-logo-dots {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-    .tts-logo-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #485e53;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-    .tts-logo-dot.active {
-      background: #f86808;
-      transform: scale(1.2);
+      border-bottom: 4px solid #fc6c0c;
     }
     .tts-customer-masonry {
       column-count: 3;
@@ -989,6 +876,17 @@
       background: #f6f6f6;
     }
             
+  
+    /* ===== Brand theme: black / orange / lime from the business logo ===== */
+    body { background: #0b0b0b; }
+    .logo-bar { background: #0b0b0b; text-align: center; padding: 0.9rem 1rem 0.5rem; }
+    .logo-bar a { display: inline-block; }
+    .logo-bar img { width: min(170px, 44vw); height: auto; margin: 0 auto; }
+    .logo-bar--home { padding-top: 1.1rem; }
+    .logo-bar--home img { width: min(340px, 78vw); }
+    .top-bar { background: #fc6c0c; color: #0b0b0b; }
+    .top-bar a { color: #0b0b0b; }
+    footer { border-top: 4px solid #9ce40c; }
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -996,42 +894,20 @@
   <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
+  <div class="logo-bar logo-bar--home"><a href="#" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
 
   <div class="top-bar">
     <a href="tel:2283655787">📞 Call Now: (228) 365-5787 — Free Quotes &amp; Health Evaluations</a>
   </div>
 
   <header class="tts-hero-dark">
-    <div class="tts-logo-carousel-wrap" aria-label="Logo options carousel — swipe left or right">
-      <button type="button" class="tts-logo-nav-btn prev" id="logo-prev" aria-label="Previous logo option">&#8249;</button>
-      <div class="tts-logo-carousel" id="logo-carousel">
-        <div class="tts-logo-slide">
-          <img src="logo-option-1.png" alt="The Tree Service, LLC Logo Option 1" width="360" height="360">
-          <div class="tts-logo-caption">Logo Option 1 of 3 — Swipe left/right to compare</div>
-        </div>
-        <div class="tts-logo-slide">
-          <img src="logo-option-2.png" alt="The Tree Service, LLC Logo Option 2" width="360" height="360">
-          <div class="tts-logo-caption">Logo Option 2 of 3 — Swipe left/right to compare</div>
-        </div>
-        <div class="tts-logo-slide">
-          <img src="logo-option-3.jpg" alt="The Tree Service, LLC Logo Option 3" width="360" height="360">
-          <div class="tts-logo-caption">Logo Option 3 of 3 — Swipe left/right to compare</div>
-        </div>
-      </div>
-      <button type="button" class="tts-logo-nav-btn next" id="logo-next" aria-label="Next logo option">&#8250;</button>
-      <div class="tts-logo-dots" id="logo-dots">
-        <button type="button" class="tts-logo-dot active" data-idx="0" aria-label="Show Logo 1"></button>
-        <button type="button" class="tts-logo-dot" data-idx="1" aria-label="Show Logo 2"></button>
-        <button type="button" class="tts-logo-dot" data-idx="2" aria-label="Show Logo 3"></button>
-      </div>
-    </div>
     <h1>The Tree Service, LLC</h1>
     <p style="font-size: 1.05rem; max-width: 680px; margin: 0.4rem auto 1rem; color: #e2ece6;">
       Trusted Tree Removal, Trimming, Stump Grinding &amp; 24/7 Storm Cleanup Across the Mississippi Gulf Coast — Est. 1998
     </p>
     <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
       <a href="tel:2283655787" class="btn btn-gold" style="font-size:1.05rem; padding:0.8rem 1.5rem;">📞 Call Now: (228) 365-5787</a>
-      <button type="button" class="btn btn-outline" id="hero-quote-btn" style="color:#ffffff; border-color:#f86808;">Optional Quote Form</button>
+      <button type="button" class="btn btn-outline" id="hero-quote-btn" style="color:#ffffff; border-color:#fc6c0c;">Optional Quote Form</button>
     </div>
   </header>
 
@@ -1069,7 +945,6 @@
       </p>
       <a href="tel:2283655787" class="btn">📞 Call (228) 365-5787</a>
       <button class="btn btn-gold" id="open-panel-btn-1">Request Free Quote</button>
-      <a href="https://www.facebook.com/people/Johns-Tree-Service/61594230819675/" target="_blank" rel="noopener" class="btn btn-outline">Facebook</a>
     </div>
 
     <div class="card thank-you-card" id="anchor-thank-you">
@@ -1162,13 +1037,12 @@
       <h2 style="color: var(--green-dark); font-size: 1.45rem; margin: 0 0 0.25rem;">Our Past Customers Lead Us to Future Ones</h2>
       <p style="font-size: 1rem; color: #4a4a4a; font-style: italic; margin: 0 0 0.75rem;">Relationships that matter with people that matter.</p>
       <div class="tts-customer-masonry" id="customer-photo-grid">
-        <figure class="tts-gallery-card"><img src="customer-1.jpg" alt="The Tree Service, LLC Team — Mississippi Gulf Coast" loading="lazy"><figcaption>The Tree Service, LLC Team — Mississippi Gulf Coast</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-2.jpg" alt="Large oak between residential homes — precision clearance" loading="lazy"><figcaption>Large oak between residential homes — precision clearance</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-3.jpg" alt="Climber rigging limbs safely above home & deck" loading="lazy"><figcaption>Climber rigging limbs safely above home & deck</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-4.jpg" alt="Canopy assessment & trimming near rooflines" loading="lazy"><figcaption>Canopy assessment & trimming near rooflines</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-5.jpg" alt="Aerial lift / bucket truck tree removal over roof" loading="lazy"><figcaption>Aerial lift / bucket truck tree removal over roof</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-6.jpg" alt="Mississippi Gulf Coast bayou sunset" loading="lazy"><figcaption>Mississippi Gulf Coast bayou sunset</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-7.jpg" alt="Mississippi Gulf Coast bridge & sunset" loading="lazy"><figcaption>Mississippi Gulf Coast bridge & sunset</figcaption></figure>
+        <figure class="tts-gallery-card"><img src="customer-2.webp" alt="Large tree beside a home on the Mississippi Gulf Coast" width="720" height="960" loading="lazy" decoding="async"><figcaption>Large tree beside a home on the Mississippi Gulf Coast</figcaption></figure>
+        <figure class="tts-gallery-card"><img src="customer-3.webp" alt="Tall tree next to a porch and deck" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Tall tree next to a porch and deck</figcaption></figure>
+        <figure class="tts-gallery-card"><img src="customer-4.webp" alt="Tall tree canopy rising above a roofline" width="720" height="960" loading="lazy" decoding="async"><figcaption>Tall tree canopy rising above a roofline</figcaption></figure>
+        <figure class="tts-gallery-card"><img src="customer-5.webp" alt="Bucket truck working on a tall tree" width="720" height="960" loading="lazy" decoding="async"><figcaption>Bucket truck working on a tall tree</figcaption></figure>
+        <figure class="tts-gallery-card"><img src="customer-6.webp" alt="Mississippi Gulf Coast bayou at sunset" width="450" height="491" loading="lazy" decoding="async"><figcaption>Mississippi Gulf Coast bayou at sunset</figcaption></figure>
+        <figure class="tts-gallery-card"><img src="customer-7.webp" alt="Mississippi Gulf Coast bridge at sunset" width="450" height="527" loading="lazy" decoding="async"><figcaption>Mississippi Gulf Coast bridge at sunset</figcaption></figure>
       </div>
     </section>
 
@@ -1245,7 +1119,7 @@
     <!-- ===== END TREE CARE TIPS & BLOG ===== -->
 
     <div class="card">
-      <h2 style="text-align: center; color: var(--green-dark); margin-bottom: 1rem;">Why Choose John's B.M.B</h2>
+      <h2 style="text-align: center; color: var(--green-dark); margin-bottom: 1rem;">Why Choose The Tree Service, LLC</h2>
       <div class="why-grid">
         <div class="why-item">
           <div class="why-icon">🇺🇸</div>
@@ -1362,13 +1236,10 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 The Tree Service, LLC LLC. All rights reserved.</p>
+    <p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p>
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">Mississippi Gulf Coast</p>
   </footer>
 
-  <button class="axe-float" id="sticky-axe-btn" aria-label="Request Free Quote">
-    <img src="logo-option-1.png" alt="Request Estimate" width="140" height="97" loading="lazy" decoding="async">
-  </button>
 
   <div class="sticky-cta" id="sticky-cta">
     <a href="tel:2283655787" class="btn">📞 Call Now</a>
@@ -1456,7 +1327,6 @@
     const backdrop = document.getElementById('quote-backdrop');
     const openBtns = [
       document.getElementById('open-panel-btn-1'),
-      document.getElementById('sticky-axe-btn'),
       document.getElementById('open-panel-btn-sticky')
     ];
     const closeBtn = document.getElementById('quote-close');
@@ -1525,28 +1395,6 @@
 
   <script>
     (function() {
-      var carousel = document.getElementById('logo-carousel');
-      var prev = document.getElementById('logo-prev');
-      var next = document.getElementById('logo-next');
-      var dots = document.querySelectorAll('.tts-logo-dot');
-      if (carousel && prev && next) {
-        prev.addEventListener('click', function() {
-          carousel.scrollBy({ left: -carousel.clientWidth, behavior: 'smooth' });
-        });
-        next.addEventListener('click', function() {
-          carousel.scrollBy({ left: carousel.clientWidth, behavior: 'smooth' });
-        });
-        dots.forEach(function(dot) {
-          dot.addEventListener('click', function() {
-            var idx = parseInt(dot.getAttribute('data-idx'), 10);
-            carousel.scrollTo({ left: idx * carousel.clientWidth, behavior: 'smooth' });
-          });
-        });
-        carousel.addEventListener('scroll', function() {
-          var idx = Math.round(carousel.scrollLeft / (carousel.clientWidth || 1));
-          dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
-        });
-      }
       var heroQuoteBtn = document.getElementById('hero-quote-btn');
       var openBtn1 = document.getElementById('open-panel-btn-1');
       if (heroQuoteBtn && openBtn1) {
