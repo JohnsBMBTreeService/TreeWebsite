@@ -1,8 +1,8 @@
 (function () {
   if (document.getElementById('tts-chat-launcher')) return;
 
-  const PHONE_RAW = '2283655787';
-  const PHONE_DISPLAY = '(228) 365-5787';
+  const PHONE_RAW = '2282133019';
+  const PHONE_DISPLAY = '(228) 213-3019';
   const EMAIL = 'treeserviceinc@aol.com';
 
   const style = document.createElement('style');
@@ -12,7 +12,7 @@
       bottom: 5.5rem;
       left: 1.1rem;
       z-index: 9990;
-      background: #0b0b0b;
+      background: #17400b;
       color: #ffffff;
       border: 2px solid #f86808;
       border-radius: 50px;
@@ -52,7 +52,7 @@
       display: flex;
     }
     .tts-chat-header {
-      background: #0b0b0b;
+      background: #17400b;
       color: #ffffff;
       padding: 1rem 1.1rem;
       display: flex;
@@ -101,7 +101,7 @@
       align-self: flex-start;
     }
     .tts-msg.user {
-      background: #0b0b0b;
+      background: #17400b;
       color: #ffffff;
       align-self: flex-end;
       font-weight: 600;
@@ -125,7 +125,7 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
     .tts-opt-btn:hover {
-      background: #0b0b0b;
+      background: #17400b;
       color: #ffffff;
     }
     .tts-call-big {
@@ -179,7 +179,7 @@
       font-family: inherit;
     }
     .tts-submit-btn {
-      background: #0b0b0b;
+      background: #17400b;
       color: #ffffff;
       border: none;
       border-radius: 8px;
@@ -296,7 +296,7 @@
     const moreBtn = document.createElement('button');
     moreBtn.type = 'button';
     moreBtn.className = 'tts-secondary-btn';
-    moreBtn.textContent = 'Include More Information (Optional)';
+    moreBtn.textContent = 'Email or Text with Photo & Video Uploading';
     moreBtn.addEventListener('click', function () {
       moreBtn.remove();
       showOptionalForm(serviceName);
@@ -305,38 +305,111 @@
     msgBox.scrollTop = msgBox.scrollHeight;
   }
 
+  const WEB3FORMS_KEY = 'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function showOptionalForm(serviceName) {
-    addMessage('Include more information (optional)', 'user');
+    addMessage('Email or Text with Photo &amp; Video Uploading', 'user');
     const wrap = document.createElement('div');
     wrap.className = 'tts-optional-form';
-    wrap.innerHTML = `
-      <div style="font-size:0.92rem;color:#3d3d3d;margin-bottom:0.2rem;">
-        <strong>Optional Details for ${serviceName}</strong> (not required — you can still just call <a href="tel:${PHONE_RAW}" style="color:#0b0b0b;font-weight:700;">${PHONE_DISPLAY}</a>):
-      </div>
-      <form id="tts-opt-form">
-        <input type="text" id="tts-opt-name" placeholder="Your Name" />
-        <input type="tel" id="tts-opt-phone" placeholder="Your Phone Number" required style="margin-top:0.45rem;" />
-        <input type="text" id="tts-opt-city" placeholder="Your City (e.g. Biloxi, Gulfport, Saucier)" style="margin-top:0.45rem;" />
-        <textarea id="tts-opt-notes" rows="2" placeholder="Anything else you'd like us to know? (optional)" style="margin-top:0.45rem;"></textarea>
-        <button type="submit" class="tts-submit-btn" style="width:100%;margin-top:0.55rem;">Send My Request</button>
-      </form>
-    `;
+    wrap.innerHTML =
+      '<div style="font-size:0.95rem;color:#2b2b2b;"><strong>How would you like to reach us?</strong><br>' +
+      '<span style="font-size:0.88rem;">You can add photos or videos of the tree either way — or just call <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.</span></div>' +
+      '<button type="button" class="tts-submit-btn" data-mode="email">✉️ Email</button>' +
+      '<button type="button" class="tts-submit-btn" data-mode="text" style="background:#fc6c0c;color:#0b0b0b;">💬 Text</button>';
     msgBox.appendChild(wrap);
+    msgBox.scrollTop = msgBox.scrollHeight;
+    wrap.querySelectorAll('[data-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        showContactForm(wrap, serviceName, btn.getAttribute('data-mode'));
+      });
+    });
+  }
+
+  function showContactForm(wrap, serviceName, mode) {
+    const isEmail = mode === 'email';
+    wrap.innerHTML =
+      '<div style="font-size:0.92rem;color:#2b2b2b;"><strong>' + (isEmail ? '✉️ Email us' : '💬 Text us') + ' about ' + esc(serviceName) + '</strong></div>' +
+      '<form id="tts-opt-form">' +
+        '<input type="text" id="tts-opt-name" aria-label="Your name" placeholder="Your Name" />' +
+        '<input type="tel" id="tts-opt-phone" aria-label="Your phone number" placeholder="Your Phone Number" required style="margin-top:0.45rem;" />' +
+        '<input type="text" id="tts-opt-city" aria-label="Your city" placeholder="Your City (e.g. Biloxi, Gulfport, Saucier)" style="margin-top:0.45rem;" />' +
+        '<textarea id="tts-opt-notes" aria-label="Details" rows="2" placeholder="Tell us about the tree or job (optional)" style="margin-top:0.45rem;"></textarea>' +
+        '<label for="tts-opt-files" style="display:block;font-size:0.88rem;font-weight:700;margin:0.55rem 0 0.2rem;">Add ' + (isEmail ? 'a photo or video' : 'photos or videos') + ' (optional)</label>' +
+        '<input type="file" id="tts-opt-files" accept="image/*,video/*"' + (isEmail ? '' : ' multiple') + ' />' +
+        (isEmail ? '' : '<div style="font-size:0.82rem;color:#444;margin-top:0.3rem;">Your phone will open its share menu — choose Messages and send to ' + PHONE_DISPLAY + '.</div>') +
+        '<button type="submit" class="tts-submit-btn" id="tts-opt-submit" style="width:100%;margin-top:0.6rem;">' + (isEmail ? 'Send Email' : 'Send Text') + '</button>' +
+      '</form>';
     msgBox.scrollTop = msgBox.scrollHeight;
 
     const form = document.getElementById('tts-opt-form');
-    form.addEventListener('submit', function (e) {
+    const submit = document.getElementById('tts-opt-submit');
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
       const name = document.getElementById('tts-opt-name').value.trim() || 'Neighbor';
       const phone = document.getElementById('tts-opt-phone').value.trim();
       const city = document.getElementById('tts-opt-city').value.trim();
       const notes = document.getElementById('tts-opt-notes').value.trim();
+      const files = Array.prototype.slice.call(document.getElementById('tts-opt-files').files);
+      const label = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = isEmail ? 'Sending…' : 'Opening…';
+
+      const body = 'Hi, I would like a free quote.\nName: ' + name + '\nPhone: ' + phone + '\nCity: ' + city +
+        '\nService: ' + serviceName + (notes ? '\nDetails: ' + notes : '');
+
+      if (isEmail) {
+        const mailFallback = function () {
+          wrap.remove();
+          addMessage(
+            'We could not send that automatically. Please <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) +
+            '&body=' + encodeURIComponent(body) + '" style="color:#0b0b0b;font-weight:700;">tap here to email ' + EMAIL + '</a> (attach your photos or videos there), ' +
+            'or call <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.'
+          );
+        };
+        try {
+          const fd = new FormData();
+          fd.append('access_key', WEB3FORMS_KEY);
+          fd.append('subject', 'FREE QUOTE REQUEST (website chat) - ' + serviceName);
+          fd.append('from_name', 'The Tree Service, LLC Web Lead');
+          fd.append('name', name);
+          fd.append('phone', phone);
+          fd.append('city', city);
+          fd.append('service', serviceName);
+          fd.append('message', notes || '(no details)');
+          if (files[0]) fd.append('attachment', files[0]);
+          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+          const data = await res.json();
+          if (!data.success) throw new Error('send failed');
+          wrap.remove();
+          addMessage('Thank you, <strong>' + esc(name) + '</strong>! Your email request for <strong>' + esc(serviceName) + '</strong>' +
+            (city ? ' in ' + esc(city) : '') + (files[0] ? ' (with your photo/video)' : '') + ' was sent. We will get back to you shortly.');
+        } catch (err) {
+          mailFallback();
+        }
+        return;
+      }
+
+      // Text
+      try {
+        if (files.length && navigator.canShare && navigator.canShare({ files: files })) {
+          await navigator.share({ files: files, text: body, title: 'Quote request - The Tree Service, LLC' });
+          wrap.remove();
+          addMessage('Thank you, <strong>' + esc(name) + '</strong>! Send it to <strong>' + PHONE_DISPLAY + '</strong> from the menu that opened and we will get back to you.');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') { submit.disabled = false; submit.textContent = label; return; }
+      }
+      window.location.href = 'sms:' + PHONE_RAW + '?body=' + encodeURIComponent(body);
       wrap.remove();
-      addMessage(
-        'Thank you, <strong>' + name + '</strong>! We have your info for <strong>' + serviceName + '</strong>' +
-        (city ? ' in ' + city : '') + '.<br><br>' +
-        'If you’d like to speak right away, call us anytime at <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>, or send this by email to <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) + '&body=' + encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nCity: ' + city + '\nService: ' + serviceName + '\nNotes: ' + notes) + '" style="color:#0b0b0b;font-weight:700;">' + EMAIL + '</a>.'
-      );
+      addMessage('Your messages app should open with your request ready to send to <strong>' + PHONE_DISPLAY + '</strong>.' +
+        (files.length ? ' Your phone cannot attach files automatically from this page, so please add your photos or videos in the message before sending.' : ''));
     });
   }
 
