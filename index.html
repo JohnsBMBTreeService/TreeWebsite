@@ -64,7 +64,7 @@
     });
   </script>
 
-  <!-- Structured Data: LocalBusiness + Services + Reviews + WebSite -->
+  <!-- Structured Data: LocalBusiness + Services + WebSite -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -147,27 +147,6 @@
           "Tree Health Evaluation",
           "Emergency Tree Service",
           "Arboriculture"
-        ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "5",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "review": [
-          {
-            "@type": "Review",
-            "author": {"@type": "Person", "name": "Google reviewer"},
-            "reviewBody": "I'm thoroughly impressed with the professionalism and expertise shown by The Tree Service, LLCs.",
-            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-          },
-          {
-            "@type": "Review",
-            "author": {"@type": "Person", "name": "Google reviewer"},
-            "reviewBody": "Did an excellent job with removing the pine trees and clean up.",
-            "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-          }
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -540,31 +519,6 @@
       width: 0;
     }
 
-    .testimonial {
-      background: var(--cream);
-      border-left: 4px solid var(--gold-accent);
-      padding: 1rem 1.1rem;
-      margin-bottom: 0.9rem;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.95rem;
-    }
-    .testimonial strong { color: var(--green-dark); }
-
-    .review-badge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      border: 1px solid #e5e5e5;
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-      margin-top: 1rem;
-      font-weight: 600;
-    }
-    .review-badge .stars { color: #b04400; letter-spacing: 2px; }
-
-
     .sticky-cta {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -913,32 +867,6 @@
 
   <main class="container">
 
-    <div class="card">
-      <h2 style="text-align: center; color: var(--green-dark); margin-bottom: 0.5rem;">What Local Homeowners Say</h2>
-      <p style="text-align: center; margin-bottom: 1rem; color: #555;">Real feedback from the Mississippi Gulf Coast</p>
-
-      <div class="testimonial">
-        “I'm thoroughly impressed with the professionalism and expertise shown by The Tree Service, LLCs.”
-        <br><strong>— Verified Google Review · Oct 2026</strong>
-      </div>
-      <div class="testimonial">
-        “Did an excellent job with removing the pine trees and clean up.”
-        <br><strong>— Verified Google Review · Sep 2026</strong>
-      </div>
-
-      <div style="text-align: center; margin: 1.25rem 0 0.5rem;">
-        <a href="https://www.google.com/search?q=The+Tree+Service+LLC+Saucier+MS" target="_blank" rel="noopener" class="btn btn-gold">
-          ⭐ Leave Us a Google Review
-        </a>
-      </div>
-
-      <div class="review-badge">
-        <span>Google</span>
-        <span class="stars">★★★★★</span>
-        <span>5.0 (6 reviews)</span>
-      </div>
-    </div>
-
     <div class="card" style="text-align: center;">
       <p style="font-size: 1.15rem; font-weight: 600; color: var(--green-dark); margin-bottom: 0.9rem;">
         Need safe, reliable tree removal or trimming?
@@ -1024,14 +952,6 @@
       </div>
     </div>
 
-
-
-
-
-
-
-
-    
     <!-- ===== OUR PAST CUSTOMERS GALLERY ===== -->
     <section class="card" id="past-customers-gallery" style="margin-top: 1.5rem;">
       <h2 style="color: var(--green-dark); font-size: 1.45rem; margin: 0 0 0.25rem;">Our Past Customers Lead Us to Future Ones</h2>
@@ -1173,7 +1093,6 @@
       </div>
     </div>
 
-
     <div class="card donation-banner">
       <h3>🇺🇸 Give Back &amp; Save Up to 15% Off</h3>
       <p style="margin: 0.5rem 0; font-size: 0.95rem;">
@@ -1240,7 +1159,6 @@
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">Mississippi Gulf Coast</p>
   </footer>
 
-
   <div class="sticky-cta" id="sticky-cta">
     <a href="tel:2282133019" class="btn">📞 Call Now</a>
     <button class="btn btn-gold" id="open-panel-btn-sticky">Free Quote</button>
@@ -1300,8 +1218,6 @@
   </div>
 
   <script>
-    
-
     // Swipeable Services arrows
     (function() {
       var svc = document.getElementById('services-album');
@@ -1349,7 +1265,8 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
     });
- // SMS Button
+
+    // SMS Button
     document.getElementById('sms-btn').addEventListener('click', () => {
       const name = document.getElementById('q-name').value.trim();
       const phone = document.getElementById('q-phone').value.trim();
@@ -1389,8 +1306,7 @@
     }
     window.addEventListener('load', checkThankYou);
     window.addEventListener('hashchange', checkThankYou);
-
-    </script>
+  </script>
   <script src="chatbot.js" defer></script>
 
   <script>
