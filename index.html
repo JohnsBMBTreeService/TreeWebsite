@@ -916,7 +916,7 @@
       box-shadow: 0 4px 14px rgba(11, 11, 11, 0.12);
     }
 
-  
+
     .tts-hero-dark {
       background: #050505;
       color: #ffffff;
@@ -951,8 +951,8 @@
       color: #36443c;
       background: #f0f5ec;
     }
-            
-  
+
+
     /* ===== Brand theme: black / orange / lime from the business logo ===== */
     body { background: #0b1a09; }
     .logo-bar { background: #0b1a09; text-align: center; padding: 0.9rem 1rem 0.5rem; }
@@ -1287,6 +1287,9 @@
   <footer>
     <p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p>
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">Mississippi Gulf Coast</p>
+    <p id="visitor-counter-wrap" style="margin-top: 0.65rem; font-size: 0.85rem; color: #9ce40c; font-weight: 600;">
+      Unique Visitors: <span id="unique-visitor-count">Loading...</span>
+    </p>
   </footer>
 
   <!-- Quick Quote Pop-up when user is idle -->
@@ -1313,7 +1316,7 @@
     <div style="max-width: 600px; margin: 0 auto; position: relative;">
       <button id="quote-close" aria-label="Close quote form" style="position: absolute; right: 0; top: -10px; font-size: 1.8rem; background: none; border: none; cursor: pointer; padding: 0.2rem 0.5rem; line-height: 1;">&times;</button>
       <p style="background:#eef4ea;border-left:4px solid #4f9a14;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.95rem;margin-bottom:0.85rem;"><strong>No long form needed!</strong> The only thing you have to do is call us at <a href="tel:2283691949" style="color:#0b0b0b;font-weight:700;">(228) 369-1949</a> and we’ll handle the rest. This form is completely optional.</p><h2 id="quote-title" style="color: var(--green-dark); text-align: center; margin-bottom: 0.75rem;">Request Free Quote &amp; Health Evaluation</h2>
-      
+
       <form class="custom-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="ae455f58-79aa-4dfb-8c69-cb560e6bf9dc">
         <input type="hidden" name="subject" value="FREE QUOTE & HEALTH ASSESSMENT REQUEST">
@@ -1513,6 +1516,48 @@
       if (heroQuoteBtn && openBtn1) {
         heroQuoteBtn.addEventListener('click', function() { openBtn1.click(); });
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var countEl = document.getElementById('unique-visitor-count');
+      var wrapEl = document.getElementById('visitor-counter-wrap');
+      if (!countEl) return;
+
+      var NAMESPACE = 'thetreeservicellc-com';
+      var KEY = 'unique-visitors';
+      var STORAGE_FLAG = 'tts_unique_counted_v1';
+
+      var alreadyCounted = false;
+      try {
+        alreadyCounted = localStorage.getItem(STORAGE_FLAG) === '1';
+      } catch (e) {}
+
+      var endpoint = alreadyCounted
+        ? 'https://api.counterapi.dev/v1/' + NAMESPACE + '/' + KEY + '/'
+        : 'https://api.counterapi.dev/v1/' + NAMESPACE + '/' + KEY + '/up';
+
+      fetch(endpoint)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Counter request failed');
+          return res.json();
+        })
+        .then(function (data) {
+          if (typeof data.count === 'number') {
+            countEl.textContent = data.count.toLocaleString();
+            if (!alreadyCounted) {
+              try {
+                localStorage.setItem(STORAGE_FLAG, '1');
+              } catch (e) {}
+            }
+          } else if (wrapEl) {
+            wrapEl.style.display = 'none';
+          }
+        })
+        .catch(function () {
+          if (wrapEl) wrapEl.style.display = 'none';
+        });
     })();
   </script>
 </body>
