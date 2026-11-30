@@ -12,9 +12,9 @@
       bottom: 5.5rem;
       left: 1.1rem;
       z-index: 9990;
-      background: #1b4332;
+      background: #0b0b0b;
       color: #ffffff;
-      border: 2px solid #d4af37;
+      border: 2px solid #f86808;
       border-radius: 50px;
       padding: 0.75rem 1.2rem;
       font-family: system-ui, -apple-system, sans-serif;
@@ -29,7 +29,7 @@
     }
     #tts-chat-launcher:hover {
       transform: translateY(-2px);
-      background: #2d6a4f;
+      background: #84d60a;
     }
     #tts-chat-window {
       position: fixed;
@@ -39,26 +39,26 @@
       width: min(390px, calc(100vw - 2.2rem));
       max-height: min(600px, calc(100vh - 2.2rem));
       background: #ffffff;
-      border: 2px solid #1b4332;
+      border: 2px solid #0b0b0b;
       border-radius: 16px;
       box-shadow: 0 14px 38px rgba(0,0,0,0.3);
       display: none;
       flex-direction: column;
       overflow: hidden;
       font-family: system-ui, -apple-system, sans-serif;
-      color: #1b221e;
+      color: #1a1a1a;
     }
     #tts-chat-window.open {
       display: flex;
     }
     .tts-chat-header {
-      background: #1b4332;
+      background: #0b0b0b;
       color: #ffffff;
       padding: 1rem 1.1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #d4af37;
+      border-bottom: 3px solid #f86808;
     }
     .tts-chat-header h3 {
       margin: 0;
@@ -68,7 +68,7 @@
     .tts-chat-header p {
       margin: 0.15rem 0 0;
       font-size: 0.85rem;
-      color: #e6f0ea;
+      color: #ececec;
     }
     .tts-chat-close {
       background: transparent;
@@ -86,7 +86,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      background: #f6f8f7;
+      background: #f5f5f5;
     }
     .tts-msg {
       max-width: 92%;
@@ -97,11 +97,11 @@
     }
     .tts-msg.bot {
       background: #ffffff;
-      border: 1px solid #d7e2dc;
+      border: 1px solid #dcdcdc;
       align-self: flex-start;
     }
     .tts-msg.user {
-      background: #1b4332;
+      background: #0b0b0b;
       color: #ffffff;
       align-self: flex-end;
       font-weight: 600;
@@ -114,8 +114,8 @@
     }
     .tts-opt-btn {
       background: #ffffff;
-      border: 2px solid #1b4332;
-      color: #1b4332;
+      border: 2px solid #0b0b0b;
+      color: #0b0b0b;
       border-radius: 10px;
       padding: 0.75rem 1rem;
       font-size: 1rem;
@@ -125,13 +125,13 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
     .tts-opt-btn:hover {
-      background: #1b4332;
+      background: #0b0b0b;
       color: #ffffff;
     }
     .tts-call-big {
       display: block;
       text-align: center;
-      background: #d4af37;
+      background: #f86808;
       color: #111111;
       text-decoration: none;
       font-weight: 800;
@@ -146,9 +146,9 @@
     }
     .tts-secondary-btn {
       width: 100%;
-      background: #eef4f0;
+      background: #f3f3f1;
       border: 1px solid #8fa89b;
-      color: #1b4332;
+      color: #0b0b0b;
       border-radius: 10px;
       padding: 0.7rem 1rem;
       font-size: 0.95rem;
@@ -179,7 +179,7 @@
       font-family: inherit;
     }
     .tts-submit-btn {
-      background: #1b4332;
+      background: #0b0b0b;
       color: #ffffff;
       border: none;
       border-radius: 8px;
@@ -200,7 +200,7 @@
     .tts-reset-btn {
       background: none;
       border: none;
-      color: #1b4332;
+      color: #0b0b0b;
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
@@ -230,7 +230,7 @@
     </div>
     <div class="tts-chat-messages" id="tts-chat-messages"></div>
     <div class="tts-chat-footer">
-      <span>Prefer to talk? <a href="tel:${PHONE_RAW}" style="color:#1b4332;font-weight:700;">${PHONE_DISPLAY}</a></span>
+      <span>Prefer to talk? <a href="tel:${PHONE_RAW}" style="color:#0b0b0b;font-weight:700;">${PHONE_DISPLAY}</a></span>
       <button type="button" class="tts-reset-btn" id="tts-chat-reset">Start Over</button>
     </div>
   `;
@@ -310,8 +310,8 @@
     const wrap = document.createElement('div');
     wrap.className = 'tts-optional-form';
     wrap.innerHTML = `
-      <div style="font-size:0.92rem;color:#3d4a43;margin-bottom:0.2rem;">
-        <strong>Optional Details for ${serviceName}</strong> (not required — you can still just call <a href="tel:${PHONE_RAW}" style="color:#1b4332;font-weight:700;">${PHONE_DISPLAY}</a>):
+      <div style="font-size:0.92rem;color:#3d3d3d;margin-bottom:0.2rem;">
+        <strong>Optional Details for ${serviceName}</strong> (not required — you can still just call <a href="tel:${PHONE_RAW}" style="color:#0b0b0b;font-weight:700;">${PHONE_DISPLAY}</a>):
       </div>
       <form id="tts-opt-form">
         <input type="text" id="tts-opt-name" placeholder="Your Name" />
@@ -335,7 +335,7 @@
       addMessage(
         'Thank you, <strong>' + name + '</strong>! We have your info for <strong>' + serviceName + '</strong>' +
         (city ? ' in ' + city : '') + '.<br><br>' +
-        'If you’d like to speak right away, call us anytime at <a href="tel:' + PHONE_RAW + '" style="color:#1b4332;font-weight:700;">' + PHONE_DISPLAY + '</a>, or send this by email to <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) + '&body=' + encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nCity: ' + city + '\nService: ' + serviceName + '\nNotes: ' + notes) + '" style="color:#1b4332;font-weight:700;">' + EMAIL + '</a>.'
+        'If you’d like to speak right away, call us anytime at <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>, or send this by email to <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) + '&body=' + encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nCity: ' + city + '\nService: ' + serviceName + '\nNotes: ' + notes) + '" style="color:#0b0b0b;font-weight:700;">' + EMAIL + '</a>.'
       );
     });
   }
