@@ -397,6 +397,65 @@
     }
     .btn-outline:hover { background: var(--green); color: #0b0b0b; }
 
+    /* High-visibility Quick Quote Help pill & chatbot accenting */
+    .quick-quote-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0b0b0b;
+      color: #ffffff;
+      border: 2px solid var(--gold-accent);
+      border-radius: 999px;
+      padding: 0.72rem 1.35rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(252, 108, 12, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      animation: quickQuotePulse 2.6s ease-in-out infinite;
+    }
+    .quick-quote-pill:hover {
+      background: #172412;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(156, 228, 12, 0.35), 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .quick-quote-pill .qq-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+    @keyframes quickQuotePulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(252, 108, 12, 0.3), 0 8px 20px rgba(0, 0, 0, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(252, 108, 12, 0.12), 0 10px 24px rgba(0, 0, 0, 0.55); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .quick-quote-pill { animation: none; }
+    }
+
+    /* Make injected chatbot launcher / bubble stand out & stay clear of mobile sticky CTA */
+    [id*="chatbot" i]:not(script):not(style),
+    [class*="chatbot" i]:not(script):not(style),
+    [id*="chat-widget" i],
+    [class*="chat-widget" i],
+    [id*="chat-launcher" i],
+    [class*="chat-launcher" i],
+    [id*="chat-btn" i],
+    [class*="chat-btn" i] {
+      z-index: 9996 !important;
+    }
+    @media (max-width: 767px) {
+      [id*="chatbot-toggle" i],
+      [class*="chatbot-toggle" i],
+      [id*="chatbot-btn" i],
+      [class*="chatbot-btn" i],
+      [id*="chat-launcher" i],
+      [class*="chat-launcher" i] {
+        bottom: 86px !important;
+      }
+    }
+
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -569,10 +628,10 @@
       max-width: 340px;
       width: calc(100% - 32px);
       background: var(--white);
-      border: 2px solid var(--gold-accent);
+      border: 3px solid var(--gold-accent);
       border-radius: 14px;
       padding: 1rem 1.1rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      box-shadow: 0 0 0 4px rgba(252, 108, 12, 0.22), 0 12px 32px rgba(0,0,0,0.45);
       z-index: 9997;
       display: none;
     }
@@ -588,13 +647,14 @@
       margin-bottom: 0.35rem;
     }
     .idle-popup-badge {
-      background: var(--green-dark);
+      background: #0b0b0b;
       color: var(--green);
+      border: 1px solid var(--gold-accent);
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.15rem 0.5rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
     }
     .idle-popup-close {
@@ -921,8 +981,12 @@
     <p style="font-size: 1.05rem; max-width: 680px; margin: 0.4rem auto 1rem; color: #e2ece6;">
       Trusted Tree Removal, Trimming, Stump Grinding &amp; 24/7 Storm Cleanup Across the Mississippi Gulf Coast — Est. 1998
     </p>
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.75rem;">
       <a href="tel:2283691949" class="btn btn-gold" style="font-size:1.05rem; padding:0.8rem 1.5rem;">📞 Call Now: (228) 369-1949</a>
+      <button type="button" class="quick-quote-pill" id="hero-quick-quote-help">
+        <span class="qq-dot" aria-hidden="true"></span>
+        <span>💬 Quick Quote Help</span>
+      </button>
       <button type="button" class="btn btn-outline" id="hero-quote-btn" style="color:#ffffff; border-color:#fc6c0c;">Optional Quote Form</button>
     </div>
   </header>
@@ -934,6 +998,10 @@
         Need safe, reliable tree removal or trimming?
       </p>
       <a href="tel:2283691949" class="btn">📞 Call (228) 369-1949</a>
+      <button type="button" class="quick-quote-pill" id="card-quick-quote-help" style="margin:0.35rem;">
+        <span class="qq-dot" aria-hidden="true"></span>
+        <span>💬 Quick Quote Help</span>
+      </button>
       <button class="btn btn-gold" id="open-panel-btn-1">Request Free Quote</button>
     </div>
 
@@ -1224,10 +1292,10 @@
   <!-- Quick Quote Pop-up when user is idle -->
   <div class="idle-popup" id="quick-quote-popup" role="dialog" aria-live="polite" aria-label="Quick Quote Help">
     <div class="idle-popup-header">
-      <span class="idle-popup-badge">Quick Quote Help</span>
+      <span class="idle-popup-badge">💬 Quick Quote Help</span>
       <button type="button" class="idle-popup-close" id="idle-popup-close" aria-label="Close quick quote pop-up">&times;</button>
     </div>
-    <p>Need a quick tree quote or health check? Call or text <strong>(228) 369-1949</strong> or open the quote form.</p>
+    <p>Need a quick tree quote or health check? Chat with our helper, call/text <strong>(228) 369-1949</strong>, or open the quote form.</p>
     <div class="idle-popup-actions">
       <button type="button" class="btn btn-gold" id="idle-open-quote">Free Quote</button>
       <a href="tel:2283691949" class="btn">Call Now</a>
@@ -1348,6 +1416,27 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
     });
+
+    // Trigger chatbot if present, otherwise fall back to opening the quote panel
+    function triggerQuickQuoteHelp() {
+      hideIdlePopup();
+      var candidates = document.querySelectorAll(
+        '[id*="chatbot-toggle" i], [class*="chatbot-toggle" i], [id*="chatbot-btn" i], [class*="chatbot-btn" i], [id*="chat-launcher" i], [class*="chat-launcher" i], [data-chatbot-open]'
+      );
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (el && !el.closest('#hero-quick-quote-help, #card-quick-quote-help') && el.offsetParent !== null) {
+          el.click();
+          return;
+        }
+      }
+      openPanel();
+    }
+
+    var heroQuickQuoteBtn = document.getElementById('hero-quick-quote-help');
+    var cardQuickQuoteBtn = document.getElementById('card-quick-quote-help');
+    if (heroQuickQuoteBtn) heroQuickQuoteBtn.addEventListener('click', triggerQuickQuoteHelp);
+    if (cardQuickQuoteBtn) cardQuickQuoteBtn.addEventListener('click', triggerQuickQuoteHelp);
 
     // Pop up quick quote help if user has not interacted for 20 seconds
     (function() {
