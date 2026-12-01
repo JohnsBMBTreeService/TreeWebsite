@@ -54,6 +54,25 @@
     "description": "Safe, controlled tree removal for hazardous, leaning, dead, or unwanted trees across the Mississippi Gulf Coast."
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Tree Removal with a Bucket Truck",
+    "description": "A tree service crew uses a bucket truck to remove a tall pine tree.",
+    "thumbnailUrl": [
+      "https://thetreeservicellc.com/tree-removal-bucket-truck-short-thumbnail.webp"
+    ],
+    "uploadDate": "2026-11-30T16:54:27-08:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/RfUlcAwukgI",
+    "contentUrl": "https://www.youtube.com/watch?v=RfUlcAwukgI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Tree Service, LLC",
+      "url": "https://thetreeservicellc.com/"
+    }
+  }
+  </script>
   <style>
     :root {
       --green-dark: #17400b;
@@ -289,6 +308,15 @@
     .top-bar a { color: #0b0b0b; }
     footer { border-top: 4px solid #9ce40c; }
   
+    /* YouTube Short click-to-load facade (no autoplay until clicked) */
+    .yt-short{position:relative;width:100%;max-width:320px;aspect-ratio:9/16;margin:0 auto;border-radius:12px;overflow:hidden;background:#0b1a09}
+    .yt-short-link{display:block;position:absolute;inset:0;cursor:pointer}
+    .yt-short-link img{display:block;width:100%;height:100%;object-fit:cover}
+    .yt-short-play{position:absolute;top:50%;left:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(11,26,9,.82);border:3px solid #fff}
+    .yt-short-play::after{content:"";position:absolute;top:50%;left:50%;margin:-12px 0 0 -8px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+    .yt-short-link:hover .yt-short-play,.yt-short-link:focus-visible .yt-short-play{background:var(--green-dark)}
+    .yt-short-link:focus-visible{outline:3px solid var(--gold-accent);outline-offset:-3px}
+    .yt-short iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     /* Service photo gallery */
     .service-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.25rem auto 1.5rem;max-width:1050px;padding:0 1.25rem}
     .service-photo-gallery figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.16)}
@@ -321,6 +349,8 @@
       <figure><img src="oak-removal-bucket-truck.webp" alt="Bucket truck removing a hazardous live oak" loading="lazy" decoding="async"><figcaption>Bucket truck removing a hazardous live oak</figcaption></figure>
       <figure><img src="oak-sectional-removal-power-lines.webp" alt="Sectional tree removal near power lines" loading="lazy" decoding="async"><figcaption>Sectional tree removal near power lines</figcaption></figure>
       <figure><img src="crane-assisted-tree-removal.webp" alt="Crane-assisted tree removal between homes" loading="lazy" decoding="async"><figcaption>Crane-assisted tree removal between homes</figcaption></figure>
+      <figure><img src="bucket-truck-removing-tall-pine-tree.webp" alt="Bucket truck boom reaching the top of a tall pine tree during a removal beside a fenced yard" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Bucket truck removing a tall pine</figcaption></figure>
+      <figure><img src="tree-crew-bucket-truck-residential-job.webp" alt="Tree service bucket truck parked at a residential job site with two crew members and tall trees behind the house" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Our bucket truck on a residential job</figcaption></figure>
   </section>
 
   <div class="container">
@@ -333,6 +363,14 @@
       <button class="btn btn-gold" id="open-panel-btn-1">Request Free Removal Quote</button>
       <a href="sms:12283655787?body=Hi%2C%20I%27d%20like%20a%20free%20tree%20removal%20quote." class="btn btn-sms">💬 Text Us</a>
     </div>
+    <div class="card" id="video-short" style="text-align: center;">
+      <h2 style="color: var(--green-dark); margin-bottom: 0.4rem;">See Our Crew at Work</h2>
+      <p style="margin-bottom: 0.75rem;">Tree removal with a bucket truck. Tap to play.</p>
+      <div class="yt-short" data-yt-id="RfUlcAwukgI">
+        <a class="yt-short-link" role="button" href="https://www.youtube.com/shorts/RfUlcAwukgI" target="_blank" rel="noopener" aria-label="Play video: Tree Removal with a Bucket Truck"><img src="tree-removal-bucket-truck-short-thumbnail.webp" alt="Bucket truck lift raised beside a tall pine tree during a tree removal" width="540" height="960" loading="lazy" decoding="async"><span class="yt-short-play" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
     <div class="card thank-you-card" id="anchor-thank-you">
       <h2 style="color: var(--green-dark); margin-bottom: 0.5rem;">Thank You For Your Request!</h2>
       <p style="font-size: 1.02rem; max-width: 600px; margin: 0.5rem auto 1rem; color: #333;">
@@ -526,6 +564,28 @@ var panel = $('quote-panel'), backdrop = $('quote-backdrop'), form = $('quote-fo
         });
     });
   })();
+  </script>
+  <script>
+    // YouTube Short facade: the iframe is only created after a click/tap/Enter/Space (no autoplay on load)
+    (function() {
+      document.querySelectorAll('.yt-short').forEach(function(box) {
+        var link = box.querySelector('.yt-short-link');
+        if (!link) return;
+        function load(e) {
+          e.preventDefault();
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt-id') + '?autoplay=1&rel=0&playsinline=1';
+          f.title = 'Tree Removal with a Bucket Truck';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture';
+          f.setAttribute('allowfullscreen', '');
+          f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          box.replaceChild(f, link);
+          f.focus();
+        }
+        link.addEventListener('click', load);
+        link.addEventListener('keydown', function(e) { if (e.key === ' ') load(e); });
+      });
+    })();
   </script>
   <script src="chatbot.js" defer></script>
 </body>
