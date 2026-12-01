@@ -1318,7 +1318,7 @@
       <p style="background:#eef4ea;border-left:4px solid #4f9a14;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.95rem;margin-bottom:0.85rem;"><strong>No long form needed!</strong> The only thing you have to do is call us at <a href="tel:2283691949" style="color:#0b0b0b;font-weight:700;">(228) 369-1949</a> and we’ll handle the rest. This form is completely optional.</p><h2 id="quote-title" style="color: var(--green-dark); text-align: center; margin-bottom: 0.75rem;">Request Free Quote &amp; Health Evaluation</h2>
 
       <form class="custom-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="ae455f58-79aa-4dfb-8c69-cb560e6bf9dc">
+        <input type="hidden" id="q-access-key" name="access_key" value="ae455f58-79aa-4dfb-8c69-cb560e6bf9dc">
         <input type="hidden" name="subject" value="FREE QUOTE & HEALTH ASSESSMENT REQUEST">
         <input type="hidden" name="from_name" value="The Tree Service, LLC Service Web Lead">
         <input type="hidden" name="redirect" value="https://TheTreeServicellc.com/#anchor-thank-you">
@@ -1483,12 +1483,40 @@
       window.location.href = `sms:2283691949?body=${encodeURIComponent(body)}`;
     });
 
-    // Form success states
-    document.getElementById('quote-form').addEventListener('submit', function() {
-      const btn = document.getElementById('quote-submit-btn');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-    });
+    // Rotate Web3Forms access keys on quote submission
+    (function() {
+      var quoteForm = document.getElementById('quote-form');
+      var accessKeyInput = document.getElementById('q-access-key');
+      if (!quoteForm || !accessKeyInput) return;
+
+      var WEB3FORMS_KEYS = [
+        'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc',
+        '001fd172-ed0a-4511-a60b-8027b7e7f23f'
+      ];
+      var TURN_STORAGE_KEY = 'tts_web3forms_turn_v1';
+
+      quoteForm.addEventListener('submit', function() {
+        var turn = 0;
+        try {
+          var saved = parseInt(localStorage.getItem(TURN_STORAGE_KEY), 10);
+          if (!isNaN(saved) && saved >= 0) {
+            turn = saved % WEB3FORMS_KEYS.length;
+          }
+          localStorage.setItem(TURN_STORAGE_KEY, String((turn + 1) % WEB3FORMS_KEYS.length));
+        } catch (e) {
+          turn = Math.floor(Math.random() * WEB3FORMS_KEYS.length);
+        }
+
+        accessKeyInput.value = WEB3FORMS_KEYS[turn];
+
+        const btn = document.getElementById('quote-submit-btn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Sending…';
+        }
+      });
+    })();
+
     document.getElementById('photo-form').addEventListener('submit', function() {
       const btn = document.getElementById('photo-submit-btn');
       btn.disabled = true;
