@@ -261,6 +261,13 @@
     .top-bar { background: #fc6c0c; color: #0b0b0b; }
     .top-bar a { color: #0b0b0b; }
     footer { border-top: 4px solid #9ce40c; }
+  
+    /* Service photo gallery */
+    .service-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.25rem auto 1.5rem;max-width:1050px;padding:0 1.25rem}
+    .service-photo-gallery figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.16)}
+    .service-photo-gallery img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+    .service-photo-gallery figcaption{padding:.65rem .8rem;color:#333;font-size:.88rem;line-height:1.35}
+    @media(max-width:600px){.service-photo-gallery{grid-template-columns:1fr 1fr;padding:0 .9rem;gap:.7rem}.service-photo-gallery figure:first-child{grid-column:1/-1}.service-photo-gallery figcaption{font-size:.78rem}}
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -286,6 +293,12 @@
     <h1>Land &amp; Lot Clearing on the Mississippi Gulf Coast</h1>
     <p class="value-prop">Selective tree clearing, underbrush removal, and fence-line cleanup for homesites, driveways, and overgrown acreage.</p>
   </header>
+  <section class="service-photo-gallery" aria-label="Land Clearing project photos">
+      <figure><img src="lot-clearing-before-after-corner.webp" alt="Overgrown corner lot before and after clearing" loading="lazy" decoding="async"><figcaption>Overgrown corner lot before and after clearing</figcaption></figure>
+      <figure><img src="lot-clearing-before-after-trees.webp" alt="Lot cleared under mature trees" loading="lazy" decoding="async"><figcaption>Lot cleared under mature trees</figcaption></figure>
+      <figure><img src="cleared-lot-ready-to-build.webp" alt="Cleared lot ready to build" loading="lazy" decoding="async"><figcaption>Cleared lot ready to build</figcaption></figure>
+  </section>
+
   <div class="container">
     
     <div class="card" style="text-align: center;">
