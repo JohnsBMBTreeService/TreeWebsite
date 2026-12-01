@@ -1,9 +1,29 @@
 (function () {
   if (document.getElementById('tts-chat-launcher')) return;
 
-  const PHONE_RAW = '2282133019';
-  const PHONE_DISPLAY = '(228) 213-3019';
-  const EMAIL = 'treeserviceinc@aol.com';
+  const PHONE_RAW = '2283691949';
+  const PHONE_DISPLAY = '(228) 369-1949';
+  const FALLBACK_EMAIL = 'johnsbmbtreeservice@gmail.com';
+
+  const WEB3FORMS_KEYS = [
+    'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc',
+    '001fd172-ed0a-4511-a60b-8027b7e7f23f'
+  ];
+  const TURN_STORAGE_KEY = 'tts_web3forms_turn_v1';
+
+  function getNextWeb3FormsKey() {
+    let turn = 0;
+    try {
+      const saved = parseInt(localStorage.getItem(TURN_STORAGE_KEY), 10);
+      if (!isNaN(saved) && saved >= 0) {
+        turn = saved % WEB3FORMS_KEYS.length;
+      }
+      localStorage.setItem(TURN_STORAGE_KEY, String((turn + 1) % WEB3FORMS_KEYS.length));
+    } catch (e) {
+      turn = Math.floor(Math.random() * WEB3FORMS_KEYS.length);
+    }
+    return WEB3FORMS_KEYS[turn];
+  }
 
   const style = document.createElement('style');
   style.textContent = `
@@ -305,8 +325,6 @@
     msgBox.scrollTop = msgBox.scrollHeight;
   }
 
-  const WEB3FORMS_KEY = 'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc';
-
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -367,14 +385,14 @@
         const mailFallback = function () {
           wrap.remove();
           addMessage(
-            'We could not send that automatically. Please <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) +
-            '&body=' + encodeURIComponent(body) + '" style="color:#0b0b0b;font-weight:700;">tap here to email ' + EMAIL + '</a> (attach your photos or videos there), ' +
+            'We could not send that automatically. Please <a href="mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) +
+            '&body=' + encodeURIComponent(body) + '" style="color:#0b0b0b;font-weight:700;">tap here to email ' + FALLBACK_EMAIL + '</a> (attach your photos or videos there), ' +
             'or call <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.'
           );
         };
         try {
           const fd = new FormData();
-          fd.append('access_key', WEB3FORMS_KEY);
+          fd.append('access_key', getNextWeb3FormsKey());
           fd.append('subject', 'FREE QUOTE REQUEST (website chat) - ' + serviceName);
           fd.append('from_name', 'The Tree Service, LLC Web Lead');
           fd.append('name', name);
