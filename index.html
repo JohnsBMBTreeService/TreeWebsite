@@ -146,6 +146,9 @@
           "Storm Damage Cleanup",
           "Tree Health Evaluation",
           "Emergency Tree Service",
+          "Crane-Assisted Tree Removal",
+          "Forestry Mulching",
+          "Commercial Tree Care",
           "Arboriculture"
         ],
         "hasOfferCatalog": {
@@ -190,6 +193,30 @@
                 "@type": "Service",
                 "name": "Stump Grinding",
                 "description": "Professional stump grinding and removal after tree work."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Crane-Assisted Tree Removal",
+                "description": "Crane-lifted tree removal for large trees over homes, in tight yards, or where a bucket truck alone cannot reach."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Forestry Mulching",
+                "description": "Brush, small trees, and undergrowth ground into mulch in place for lot and land clearing."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Commercial & Municipal Tree Care",
+                "description": "Tree removal, trimming, and storm cleanup for businesses, cemeteries, parks, and government properties."
               }
             }
           ]
@@ -903,6 +930,86 @@
     .top-bar { background: #fc6c0c; color: #0b0b0b; }
     .top-bar a { color: #0b0b0b; }
     footer { border-top: 4px solid #9ce40c; }
+
+    /* ===== Home photo gallery slider ===== */
+    .gallery-slider { position: relative; border-radius: 12px; overflow: hidden; background: #0b1a09; }
+    .gallery-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      touch-action: pan-x pan-y;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track:focus-visible { outline: 3px solid var(--gold-accent); outline-offset: -3px; }
+    .gallery-slide {
+      position: relative;
+      flex: 0 0 100%;
+      margin: 0;
+      height: clamp(320px, 68vh, 560px);
+      height: clamp(320px, 68svh, 560px);
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      background: #0b1a09;
+    }
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .gallery-slide figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 1.6rem 3.4rem 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0));
+      pointer-events: none;
+    }
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      background: rgba(11,26,9,0.72);
+      color: #fff;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background 0.2s, color 0.2s;
+    }
+    .gallery-arrow:hover, .gallery-arrow:focus-visible { background: var(--green); color: #0b0b0b; }
+    .gallery-prev { left: 8px; }
+    .gallery-next { right: 8px; }
+    .gallery-counter {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(11,26,9,0.75);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    #gallery-dots { margin-top: 0.6rem; }
+    @media (max-width: 700px) {
+      .gallery-slide { height: auto; aspect-ratio: 3 / 4; }
+      #gallery-dots { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .gallery-track { scroll-behavior: auto; } }
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -928,6 +1035,41 @@
   </header>
 
   <main class="container">
+
+    <!-- ===== PHOTO GALLERY SLIDER (swipe left/right) ===== -->
+    <section class="card gallery-card" id="home-gallery" aria-label="Photo gallery of our work">
+      <h2 style="color: var(--green-dark); font-size: 1.45rem; margin: 0 0 0.25rem;">Our Past Customers Lead Us to Future Ones</h2>
+      <p style="font-size: 1rem; color: #4a4a4a; font-style: italic; margin: 0 0 0.75rem;">Relationships that matter with people that matter. <span style="font-style: normal; font-size: 0.85rem; color: #555;">Swipe left or right, or use the arrows.</span></p>
+      <div class="gallery-slider" role="region" aria-roledescription="carousel" aria-label="Photos of our tree service work">
+        <div class="gallery-track" id="gallery-track" tabindex="0">
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="1 of 20"><img src="oak-removal-bucket-truck.webp" alt="Hazardous tree removal bucket truck working beside a large live oak" width="900" height="1200" fetchpriority="high" decoding="async"><figcaption>Bucket truck crew taking down a large live oak</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="2 of 20"><img src="oak-sectional-removal-power-lines.webp" alt="Crew member in a bucket lift sectioning a tall oak near power lines" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Sectional removal of a tall oak near power lines</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="3 of 20"><img src="crane-assisted-tree-removal.webp" alt="Crane truck set up with its boom raised beside a large oak between two homes" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Crane set up for a large oak between homes</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="4 of 20"><img src="forestry-mulcher-on-trailer.webp" alt="Tracked forestry mulcher loaded on a gooseneck trailer" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Forestry mulcher ready to clear land</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="5 of 20"><img src="lot-clearing-before-after-corner.webp" alt="Before and after photo of an overgrown corner lot cleared of brush" width="1200" height="1200" loading="lazy" decoding="async"><figcaption>Overgrown corner lot — before &amp; after</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="6 of 20"><img src="oak-trunk-base-decay.webp" alt="Severe decay and hollowing at the base of a large oak trunk" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Hidden decay at the base of a large oak</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="7 of 20"><img src="storm-oak-limb-on-roof.webp" alt="Large storm-broken oak limb resting on the roof of a brick home" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Storm-broken oak limb on a home</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="8 of 20"><img src="park-tree-work-crew.webp" alt="Bucket truck, skid steer and stump grinder staged for tree work at a public green space" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Equipment staged for tree work at a public park</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="9 of 20"><img src="hazardous-tree-removal-truck.webp" alt="The Tree Service bucket truck with free estimates and phone number on the side" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Our bucket truck — free estimates</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="10 of 20"><img src="lot-clearing-before-after-trees.webp" alt="Before and after photo of an overgrown lot cleared and mulched under mature trees" width="1200" height="1200" loading="lazy" decoding="async"><figcaption>Dense overgrowth cleared under mature trees — before &amp; after</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="11 of 20"><img src="cleared-lot-ready-to-build.webp" alt="Freshly cleared residential lot on the Mississippi Gulf Coast" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Freshly cleared lot, ready to build</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="12 of 20"><img src="skid-steer-pine-clearing.webp" alt="Skid steer clearing downed pine trees on a cleared site" width="817" height="1200" loading="lazy" decoding="async"><figcaption>Skid steer clearing pines</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="13 of 20"><img src="oak-stump-after-removal.webp" alt="Crew member standing on the stump of a very large oak after removal beside the road" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Massive oak down — stump left for grinding</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="14 of 20"><img src="live-oak-cemetery-grounds.webp" alt="Mature live oak with a wide canopy on cemetery grounds" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Mature live oak on cemetery grounds</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="15 of 20"><img src="customer-2.webp" alt="Large tree beside a home on the Mississippi Gulf Coast" width="720" height="960" loading="lazy" decoding="async"><figcaption>Large tree beside a home on the Mississippi Gulf Coast</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="16 of 20"><img src="customer-3.webp" alt="Tall tree next to a porch and deck" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Tall tree next to a porch and deck</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="17 of 20"><img src="customer-4.webp" alt="Tall tree canopy rising above a roofline" width="720" height="960" loading="lazy" decoding="async"><figcaption>Tall tree canopy rising above a roofline</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="18 of 20"><img src="customer-5.webp" alt="Bucket truck working on a tall tree" width="720" height="960" loading="lazy" decoding="async"><figcaption>Bucket truck working on a tall tree</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="19 of 20"><img src="customer-6.webp" alt="Mississippi Gulf Coast bayou at sunset" width="450" height="491" loading="lazy" decoding="async"><figcaption>Mississippi Gulf Coast bayou at sunset</figcaption></figure>
+        <figure class="gallery-slide" aria-roledescription="slide" aria-label="20 of 20"><img src="customer-7.webp" alt="Mississippi Gulf Coast bridge at sunset" width="450" height="527" loading="lazy" decoding="async"><figcaption>Mississippi Gulf Coast bridge at sunset</figcaption></figure>
+        </div>
+        <button type="button" class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="gallery-arrow gallery-next" id="gallery-next" aria-label="Next photo">&#8250;</button>
+        <div class="gallery-counter" id="gallery-counter" aria-live="polite">1 / 20</div>
+      </div>
+      <div class="slider-dots" id="gallery-dots" aria-label="Choose a photo"></div>
+    </section>
+    <!-- ===== END PHOTO GALLERY SLIDER ===== -->
 
     <div class="card" style="text-align: center;">
       <p style="font-size: 1.15rem; font-weight: 600; color: var(--green-dark); margin-bottom: 0.9rem;">
@@ -966,6 +1108,11 @@
           <p>Safe, complete removal of hazardous or unwanted trees of any size.</p>
           <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Tree Removal →</span>
         </a>
+        <a href="crane-assisted-tree-removal.html" class="service-item">
+          <h3>🏗️ Crane-Assisted Tree Removal</h3>
+          <p>Crane-lifted sections for large oaks over homes, tight yards, and hard-to-reach trees.</p>
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Crane Removal →</span>
+        </a>
         <a href="tree-trimming.html" class="service-item">
           <h3>✂️ Trimming &amp; Pruning</h3>
           <p>Precision cuts that improve tree health, shape, and safety.</p>
@@ -991,6 +1138,11 @@
           <p>Brush, pine, and undergrowth clearing for homesites, fences, and driveways.</p>
           <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Land Clearing →</span>
         </a>
+        <a href="forestry-mulching.html" class="service-item">
+          <h3>🌲 Forestry Mulching</h3>
+          <p>Brush, pines, and undergrowth ground into mulch right where they stand — no burn piles.</p>
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Forestry Mulching →</span>
+        </a>
         <a href="debris-hauling.html" class="service-item">
           <h3>🚛 Debris Pickup &amp; Haul-Off</h3>
           <p>Heavy log, limb, and storm brush hauling with full yard cleanup.</p>
@@ -1011,22 +1163,13 @@
           <p>On-site assessment of tree health, risk, and recommended care.</p>
           <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Health Evaluations →</span>
         </a>
+        <a href="commercial-tree-care.html" class="service-item">
+          <h3>🏛️ Commercial &amp; Municipal Tree Care</h3>
+          <p>Tree work for businesses, cemeteries, parks, and government properties.</p>
+          <span class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.85rem; margin-top: 0.6rem;">View Commercial Tree Care →</span>
+        </a>
       </div>
     </div>
-
-    <!-- ===== OUR PAST CUSTOMERS GALLERY ===== -->
-    <section class="card" id="past-customers-gallery" style="margin-top: 1.5rem;">
-      <h2 style="color: var(--green-dark); font-size: 1.45rem; margin: 0 0 0.25rem;">Our Past Customers Lead Us to Future Ones</h2>
-      <p style="font-size: 1rem; color: #4a4a4a; font-style: italic; margin: 0 0 0.75rem;">Relationships that matter with people that matter.</p>
-      <div class="tts-customer-masonry" id="customer-photo-grid">
-        <figure class="tts-gallery-card"><img src="customer-2.webp" alt="Large tree beside a home on the Mississippi Gulf Coast" width="720" height="960" loading="lazy" decoding="async"><figcaption>Large tree beside a home on the Mississippi Gulf Coast</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-3.webp" alt="Tall tree next to a porch and deck" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Tall tree next to a porch and deck</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-4.webp" alt="Tall tree canopy rising above a roofline" width="720" height="960" loading="lazy" decoding="async"><figcaption>Tall tree canopy rising above a roofline</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-5.webp" alt="Bucket truck working on a tall tree" width="720" height="960" loading="lazy" decoding="async"><figcaption>Bucket truck working on a tall tree</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-6.webp" alt="Mississippi Gulf Coast bayou at sunset" width="450" height="491" loading="lazy" decoding="async"><figcaption>Mississippi Gulf Coast bayou at sunset</figcaption></figure>
-        <figure class="tts-gallery-card"><img src="customer-7.webp" alt="Mississippi Gulf Coast bridge at sunset" width="450" height="527" loading="lazy" decoding="async"><figcaption>Mississippi Gulf Coast bridge at sunset</figcaption></figure>
-      </div>
-    </section>
 
     <!-- ===== TREE CARE TIPS & BLOG ===== -->
     <div class="album-card" id="tips-blog">
@@ -1293,6 +1436,66 @@
   </div>
 
   <script>
+    // Home photo gallery slider (swipe, arrows, dots, keyboard)
+    (function() {
+      var track = document.getElementById('gallery-track');
+      var prev = document.getElementById('gallery-prev');
+      var next = document.getElementById('gallery-next');
+      var counter = document.getElementById('gallery-counter');
+      var dotsWrap = document.getElementById('gallery-dots');
+      if (!track || !prev || !next) return;
+      var slides = track.querySelectorAll('.gallery-slide');
+      var total = slides.length;
+      var current = 0;
+      var dots = [];
+
+      for (var i = 0; i < total; i++) {
+        (function(idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Go to photo ' + (idx + 1));
+          b.addEventListener('click', function() { goTo(idx); });
+          dotsWrap.appendChild(b);
+          dots.push(b);
+        })(i);
+      }
+
+      function render() {
+        counter.textContent = (current + 1) + ' / ' + total;
+        dots.forEach(function(d, i) {
+          d.classList.toggle('active', i === current);
+          if (i === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+      }
+      function goTo(idx) {
+        if (idx < 0) idx = total - 1;
+        if (idx >= total) idx = 0;
+        track.scrollTo({ left: idx * track.clientWidth });
+      }
+      var ticking = false;
+      track.addEventListener('scroll', function() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function() {
+          var idx = Math.round(track.scrollLeft / track.clientWidth);
+          if (idx !== current && idx >= 0 && idx < total) { current = idx; render(); }
+          ticking = false;
+        });
+      }, { passive: true });
+      prev.addEventListener('click', function() { goTo(current - 1); });
+      next.addEventListener('click', function() { goTo(current + 1); });
+      track.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+      });
+      window.addEventListener('resize', function() {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = current * track.clientWidth;
+        track.style.scrollBehavior = '';
+      });
+      render();
+    })();
+
     // Swipeable Services arrows
     (function() {
       var svc = document.getElementById('services-album');

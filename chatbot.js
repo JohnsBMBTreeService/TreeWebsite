@@ -264,7 +264,10 @@
       'Stump Grinding',
       'Storm Cleanup / Emergency',
       'Free Tree Health Evaluation',
-      'Land Clearing & Debris Hauling'
+      'Land Clearing & Debris Hauling',
+      'Crane-Assisted Tree Removal',
+      'Forestry Mulching',
+      'Commercial & Municipal Tree Care'
     ];
 
     const wrap = document.createElement('div');
