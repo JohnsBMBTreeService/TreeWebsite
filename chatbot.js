@@ -1,8 +1,8 @@
 (function () {
   if (document.getElementById('tts-chat-launcher')) return;
 
-  const PHONE_RAW = '2282133019';
-  const PHONE_DISPLAY = '(228) 213-3019';
+  const PHONE_RAW = '+12283655787';
+  const PHONE_DISPLAY = '1 (228) 365-5787';
   const EMAIL = 'treeserviceinc@aol.com';
 
   const style = document.createElement('style');
