@@ -3,7 +3,7 @@
 
   const PHONE_RAW = '+12283655787';
   const PHONE_DISPLAY = '1 (228) 365-5787';
-  const EMAIL = 'treeserviceinc@aol.com';
+  const EMAIL = 'scovalpar@icloud.com';
 
   const style = document.createElement('style');
   style.textContent = `
