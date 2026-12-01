@@ -261,6 +261,13 @@
     .top-bar { background: #fc6c0c; color: #0b0b0b; }
     .top-bar a { color: #0b0b0b; }
     footer { border-top: 4px solid #9ce40c; }
+  
+    /* Service photo gallery */
+    .service-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.25rem auto 1.5rem;max-width:1050px;padding:0 1.25rem}
+    .service-photo-gallery figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.16)}
+    .service-photo-gallery img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+    .service-photo-gallery figcaption{padding:.65rem .8rem;color:#333;font-size:.88rem;line-height:1.35}
+    @media(max-width:600px){.service-photo-gallery{grid-template-columns:1fr 1fr;padding:0 .9rem;gap:.7rem}.service-photo-gallery figure:first-child{grid-column:1/-1}.service-photo-gallery figcaption{font-size:.78rem}}
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -286,6 +293,11 @@
     <h1>Free Tree Health Evaluations on the Mississippi Gulf Coast</h1>
     <p class="value-prop">Honest, no-pressure on-site assessments of tree stability, disease, and storm risk—before hurricane season tests them.</p>
   </header>
+  <section class="service-photo-gallery" aria-label="Health Evaluations project photos">
+      <figure><img src="oak-trunk-base-decay.webp" alt="Decay and hollowing at the base of an oak" loading="lazy" decoding="async"><figcaption>Decay and hollowing at the base of an oak</figcaption></figure>
+      <figure><img src="customer-4.webp" alt="Large tree canopy beside a home" loading="lazy" decoding="async"><figcaption>Large tree canopy beside a home</figcaption></figure>
+  </section>
+
   <div class="container">
     
     <div class="card" style="text-align: center;">
