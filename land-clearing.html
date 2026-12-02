@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Land & Lot Clearing MS Gulf Coast | The Tree Service, LLC</title>
-  <meta name="description" content="Residential land clearing, brush removal, and homesite prep in Biloxi, Gulfport, Ocean Springs, Saucier & Vancleave. . Call 1 (228) 365-5787.">
+  <meta name="description" content="Residential land clearing, brush removal, and homesite prep in Biloxi, Gulfport, Ocean Springs, Saucier & Vancleave. Call 1 (228) 365-5787.">
   <meta name="author" content="The Tree Service, LLC">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thetreeservicellc.com/land-clearing.html">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://thetreeservicellc.com/land-clearing.html">
   <meta property="og:title" content="Land & Lot Clearing MS Gulf Coast | The Tree Service, LLC">
-  <meta property="og:description" content="Residential land clearing, brush removal, and homesite prep in Biloxi, Gulfport, Ocean Springs, Saucier & Vancleave. . Call 1 (228) 365-5787.">
+  <meta property="og:description" content="Residential land clearing, brush removal, and homesite prep in Biloxi, Gulfport, Ocean Springs, Saucier & Vancleave. Call 1 (228) 365-5787.">
   <meta property="og:image" content="https://thetreeservicellc.com/og-image.jpg">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="The Tree Service, LLC">
@@ -37,9 +37,13 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": "https://thetreeservicellc.com/land-clearing.html#service",
+    "name": "Land & Lot Clearing",
+    "url": "https://thetreeservicellc.com/land-clearing.html",
     "serviceType": "Land & Lot Clearing",
     "provider": {
       "@type": "LocalBusiness",
+      "@id": "https://thetreeservicellc.com/#business",
       "name": "The Tree Service, LLC",
       "telephone": "+12283655787",
       "url": "https://thetreeservicellc.com/",
@@ -51,7 +55,7 @@
       "Pass Christian","D'Iberville","Gautier","Moss Point","Waveland","Diamondhead",
       "Hattiesburg","Harrison County","Hancock County","Jackson County"
     ],
-    "description": "Residential land clearing, brush removal, and homesite prep in Biloxi, Gulfport, Ocean Springs, Saucier & Vancleave. . Call 1 (228) 365-5787."
+    "description": "Residential land clearing, brush removal, and homesite prep in Biloxi, Gulfport, Ocean Springs, Saucier & Vancleave. Call 1 (228) 365-5787."
   }
   </script>
   <style>
@@ -273,6 +277,26 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://thetreeservicellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Land & Lot Clearing",
+        "item": "https://thetreeservicellc.com/land-clearing.html"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="logo-bar"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
@@ -424,7 +448,8 @@
         <div>
           <label for="q-service">Service Needed *</label>
           <select id="q-service" name="service" required>
-            <option value="Tree Removal" selected>Tree Removal</option>
+            <option value="">Select a service…</option>
+            <option value="Tree Removal">Tree Removal</option>
             <option value="Trimming">Trimming &amp; Pruning</option>
             <option value="Storm Damage">Storm Damage Cleanup</option>
             <option value="Health Assessment">Free Tree Health Evaluation</option>
