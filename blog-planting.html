@@ -30,13 +30,16 @@
     .logo-bar{background:#0b1a09;text-align:center;padding:.9rem 1rem .5rem}.logo-bar a{display:inline-block}.logo-bar img{width:min(170px,44vw);height:auto;margin:0 auto}
     header{background:#17400b;color:#fff;text-align:center;padding:2.5rem 1.25rem;border-bottom:4px solid #fc6c0c}header .meta{color:#bdbdbd;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}header h1{font-size:clamp(1.5rem,4.5vw,2.2rem);margin-top:.4rem}
     .container{max-width:800px;margin:0 auto;padding:0 1.25rem 2.5rem}.card{background:#fff;border-radius:12px;padding:1.5rem 1.25rem;box-shadow:var(--shadow);margin:1.5rem 0}.card h2{color:var(--green-dark);margin:1rem 0 .4rem;font-size:1.2rem}.card p,.card li{font-size:.97rem;color:#333}.card ul{margin:.4rem 0 .8rem 1.3rem}.card li{margin-bottom:.3rem}.callout{background:#eef4ea;border-left:4px solid #fc6c0c;padding:.9rem 1rem;border-radius:0 8px 8px 0;margin:.9rem 0;font-size:.95rem}
-    .btn{display:inline-block;background:#9ce40c;color:#0b0b0b;text-decoration:none;font-weight:600;padding:.7rem 1.2rem;border-radius:8px;margin:.3rem .3rem 0 0;border:none;cursor:pointer}.btn-gold{background:#fc6c0c;color:#000}.sticky-cta{position:fixed;bottom:0;left:0;right:0;background:#17400b;padding:.7rem 1rem;display:flex;gap:.6rem;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,.25)}.sticky-cta .btn{flex:1;margin:0;text-align:center}footer{text-align:center;padding:2rem 1rem;background:#17400b;color:rgba(255,255,255,.85);font-size:.9rem;border-top:4px solid #9ce40c}@media(min-width:768px){body{padding-bottom:0}.sticky-cta{display:none}}
+    .btn{display:inline-block;background:#9ce40c;color:#0b0b0b;text-decoration:none;font-weight:600;padding:.7rem 1.2rem;border-radius:8px;margin:.3rem .3rem 0 0;border:none;cursor:pointer}.btn-gold{background:#fc6c0c;color:#000}.sticky-cta{position:fixed;bottom:0;left:0;right:0;background:#17400b;padding:.7rem 1rem;display:flex;gap:.6rem;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,.25)}.sticky-cta .btn{flex:1;margin:0;text-align:center}footer{text-align:center;padding:2rem 1rem;background:#17400b;color:rgba(255,255,255,.85);font-size:.9rem;border-top:4px solid #9ce40c}
+    .financing-link { text-align: center; margin: 1rem 0 0; }
+    .financing-link a, .financing-link a:visited { color: inherit; }
+@media(min-width:768px){body{padding-bottom:0}.sticky-cta{display:none}}
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
   <div class="logo-bar"><a href="index.html" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
-  <div class="top-bar"><a href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Quotes &amp; Health Evaluations</a></div>
+  <div class="top-bar"><a data-dni="phone" class="track-call-click" href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Quotes &amp; Health Evaluations</a></div>
   <header><div class="meta">Planting • 4 min read</div><h1>Choosing the Right Tree to Plant on the Mississippi Gulf Coast</h1></header>
   <main class="container">
     <article class="card">
@@ -52,8 +55,11 @@
       <a href="index.html#tips-blog" class="btn btn-gold">Get a Free Quote</a><a href="blog.html" class="btn">Back to the Blog</a>
     </article>
   </main>
-  <div class="sticky-cta"><a href="tel:+12283655787" class="btn">📞 Call Now</a><a href="index.html#tips-blog" class="btn btn-gold">Free Quote</a></div>
-  <footer><p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p><p style="margin-top:.4rem;font-size:.85rem;">Mississippi Gulf Coast</p></footer>
+  <div class="sticky-cta"><a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call Now</a><a href="index.html#tips-blog" class="btn btn-gold">Free Quote</a></div>
+  <footer><p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p><p style="margin-top:.4rem;font-size:.85rem;">Mississippi Gulf Coast</p>    <p class="financing-link">
+      <a id="footer-financing-link" class="track-financing-click" href="https://l.gethearth.com/v1/r/KaFQlcME" target="_blank" rel="noopener noreferrer">Financing Available</a>
+    </p>
+  </footer>
   <script src="chatbot.js" defer></script>
 </body>
 </html>
