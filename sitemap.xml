@@ -4,11 +4,13 @@
   <!-- Main pages -->
   <url>
     <loc>https://thetreeservicellc.com/</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/blog.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -16,16 +18,19 @@
   <!-- Service pages -->
   <url>
     <loc>https://thetreeservicellc.com/tree-removal.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/tree-trimming.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/storm-cleanup.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -33,110 +38,121 @@
   <!-- Blog posts -->
   <url>
     <loc>https://thetreeservicellc.com/blog-hurricane-prep.html</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/blog-when-to-prune.html</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/blog-hazard-signs.html</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/blog-stump-grinding.html</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/blog-health-eval.html</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/blog-planting.html</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <!-- City pages -->
-  <url><loc>https://thetreeservicellc.com/biloxi.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://thetreeservicellc.com/gulfport.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://thetreeservicellc.com/ocean-springs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://thetreeservicellc.com/diberville.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/long-beach.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/pass-christian.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/bay-st-louis.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/waveland.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/diamondhead.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/kiln.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/gautier.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/pascagoula.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/moss-point.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/vancleave.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://thetreeservicellc.com/saucier.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/biloxi.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://thetreeservicellc.com/gulfport.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://thetreeservicellc.com/ocean-springs.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://thetreeservicellc.com/diberville.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/long-beach.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/pass-christian.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/bay-st-louis.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/waveland.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/diamondhead.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/kiln.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/gautier.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/pascagoula.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/moss-point.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/vancleave.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thetreeservicellc.com/saucier.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <url>
     <loc>https://thetreeservicellc.com/stump-grinding.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/land-clearing.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/health-evaluations.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/emergency-tree-service.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/debris-hauling.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/tree-cabling.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/tree-planting.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/crane-assisted-tree-removal.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/forestry-mulching.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/commercial-tree-care.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thetreeservicellc.com/south-mississippi-trees.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

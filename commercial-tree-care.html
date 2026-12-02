@@ -37,9 +37,13 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": "https://thetreeservicellc.com/commercial-tree-care.html#service",
+    "name": "Commercial and Municipal Tree Care",
+    "url": "https://thetreeservicellc.com/commercial-tree-care.html",
     "serviceType": "Commercial and Municipal Tree Care",
     "provider": {
       "@type": "LocalBusiness",
+      "@id": "https://thetreeservicellc.com/#business",
       "name": "The Tree Service, LLC",
       "telephone": "+12283655787",
       "url": "https://thetreeservicellc.com/",
@@ -287,6 +291,26 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://thetreeservicellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Commercial & Municipal Tree Care",
+        "item": "https://thetreeservicellc.com/commercial-tree-care.html"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="logo-bar"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
@@ -466,6 +490,7 @@
         <div>
           <label for="q-service">Service Needed *</label>
           <select id="q-service" name="service" required>
+            <option value="">Select a service…</option>
             <option value="Commercial &amp; Municipal Tree Care" selected>Commercial &amp; Municipal Tree Care</option>
             <option value="Tree Removal">Tree Removal</option>
             <option value="Trimming">Trimming &amp; Pruning</option>

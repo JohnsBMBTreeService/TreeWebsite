@@ -37,9 +37,13 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": "https://thetreeservicellc.com/vancleave.html#service",
+    "name": "Tree Removal and Tree Trimming",
+    "url": "https://thetreeservicellc.com/vancleave.html",
     "serviceType": "Tree Removal and Tree Trimming",
     "provider": {
       "@type": "LocalBusiness",
+      "@id": "https://thetreeservicellc.com/#business",
       "name": "The Tree Service, LLC",
       "telephone": "+12283655787",
       "url": "https://thetreeservicellc.com/",
@@ -126,6 +130,26 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://thetreeservicellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Vancleave Tree Service",
+        "item": "https://thetreeservicellc.com/vancleave.html"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="logo-bar"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
@@ -219,7 +243,9 @@
         <div><label for="q-name">Your Name *</label><input type="text" id="q-name" name="name" required placeholder="Your Name"></div>
         <div><label for="q-phone">Phone Number *</label><input type="tel" id="q-phone" name="phone" required placeholder="Phone Number"></div>
         <div><label for="q-city">City / Neighborhood *</label><input type="text" id="q-city" name="city" required value="Vancleave" placeholder="Vancleave, Bluff Creek, etc."></div>
-        <div><label for="q-service">Service Needed *</label><select id="q-service" name="service" required><option value="Tree Removal" selected>Tree Removal</option><option value="Trimming">Trimming &amp; Pruning</option><option value="Storm Damage">Storm Damage Cleanup</option><option value="Health Assessment">Free Tree Health Evaluation</option><option value="Other">Other / Not Sure</option></select></div>
+        <div><label for="q-service">Service Needed *</label><select id="q-service" name="service" required>
+            <option value="">Select a service…</option>
+            <option value="Tree Removal" selected>Tree Removal</option><option value="Trimming">Trimming &amp; Pruning</option><option value="Storm Damage">Storm Damage Cleanup</option><option value="Health Assessment">Free Tree Health Evaluation</option><option value="Other">Other / Not Sure</option></select></div>
         <div class="full"><label for="q-msg">Project Details / Notes</label><textarea id="q-msg" name="message" rows="3" placeholder="Tell us about the tree(s), location near house/lines, or access..."></textarea></div>
         <div class="full"><p style="font-size: 0.9rem;">Have photos? Tap <strong>Send via Text</strong> and attach them to your message.</p></div>
         <div class="full" id="quote-feedback" aria-live="polite" style="display: none; font-size: 0.9rem; font-weight: 600; color: #b02a37; text-align: center;"></div>
