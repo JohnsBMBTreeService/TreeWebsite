@@ -48,7 +48,15 @@
       "telephone": "+12283655787",
       "url": "https://thetreeservicellc.com/",
       "image": "https://thetreeservicellc.com/logo-512.png",
-      "hasMap": "https://www.google.com/maps/search/?api=1&query=3920+Bienville+Blvd+Ocean+Springs+MS"
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=3920+Bienville+Blvd+Ocean+Springs+MS",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3920 Bienville Blvd",
+        "addressLocality": "Ocean Springs",
+        "addressRegion": "MS",
+        "postalCode": "39564",
+        "addressCountry": "US"
+      }
     },
     "areaServed": [
       { "@type": "City", "name": "D'Iberville", "containedInPlace": { "@type": "State", "name": "Mississippi" } },
@@ -245,7 +253,21 @@
         <div><label for="q-city">City / Neighborhood *</label><input type="text" id="q-city" name="city" required value="D'Iberville" placeholder="D'Iberville, Lamey Bridge, etc."></div>
         <div><label for="q-service">Service Needed *</label><select id="q-service" name="service" required>
             <option value="">Select a service…</option>
-            <option value="Tree Removal" selected>Tree Removal</option><option value="Trimming">Trimming &amp; Pruning</option><option value="Storm Damage">Storm Damage Cleanup</option><option value="Health Assessment">Free Tree Health Evaluation</option><option value="Other">Other / Not Sure</option></select></div>
+            <option value="Tree Removal" selected>Tree Removal</option>
+            <option value="Crane-Assisted Tree Removal">Crane-Assisted Tree Removal</option>
+            <option value="Emergency Tree Service">Emergency Tree Service</option>
+            <option value="Trimming">Trimming &amp; Pruning</option>
+            <option value="Tree Cabling">Tree Cabling</option>
+            <option value="Storm Damage">Storm Damage Cleanup</option>
+            <option value="Debris Hauling">Debris Hauling</option>
+            <option value="Stump Grinding">Stump Grinding</option>
+            <option value="Land Clearing">Land Clearing</option>
+            <option value="Forestry Mulching">Forestry Mulching &amp; Brush Clearing</option>
+            <option value="Tree Planting">Tree Planting</option>
+            <option value="Health Assessment">Free Tree Health Evaluation</option>
+            <option value="Commercial &amp; Municipal Tree Care">Commercial &amp; Municipal Tree Care</option>
+            <option value="Other">Other / Not Sure</option>
+          </select></div>
         <div class="full"><label for="q-msg">Project Details / Notes</label><textarea id="q-msg" name="message" rows="3" placeholder="Tell us about the tree(s), location near house/lines, or access..."></textarea></div>
         <div class="full"><p style="font-size: 0.9rem;">Have photos? Tap <strong>Send via Text</strong> and attach them to your message.</p></div>
         <div class="full" id="quote-feedback" aria-live="polite" style="display: none; font-size: 0.9rem; font-weight: 600; color: #b02a37; text-align: center;"></div>
