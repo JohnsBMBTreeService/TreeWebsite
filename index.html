@@ -684,6 +684,9 @@
       color: rgba(255,255,255,0.85);
       font-size: 0.9rem;
     }
+    .financing-link { text-align: center; margin: 1rem 0 0; }
+    .financing-link a, .financing-link a:visited { color: inherit; }
+
 
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
@@ -1050,7 +1053,7 @@
   <div class="logo-bar logo-bar--home"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
 
   <div class="top-bar">
-    <a href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Quotes &amp; Health Evaluations</a>
+    <a data-dni="phone" class="track-call-click" href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Quotes &amp; Health Evaluations</a>
   </div>
 
   <header class="tts-hero-dark">
@@ -1059,7 +1062,7 @@
       Trusted Tree Removal, Trimming, Stump Grinding &amp; 24/7 Storm Cleanup Across the Mississippi Gulf Coast — Est. 1998
     </p>
     <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
-      <a href="tel:+12283655787" class="btn btn-gold" style="font-size:1.05rem; padding:0.8rem 1.5rem;">📞 Call Now: 1 (228) 365-5787</a>
+      <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn btn-gold" style="font-size:1.05rem; padding:0.8rem 1.5rem;">📞 Call Now: 1 (228) 365-5787</a>
       <button type="button" class="btn btn-outline" id="hero-quote-btn" style="color:#ffffff; border-color:#fc6c0c;">Get a Free Quote</button>
     </div>
   </header>
@@ -1107,7 +1110,7 @@
       <p style="font-size: 1.15rem; font-weight: 600; color: var(--green-dark); margin-bottom: 0.9rem;">
         Need safe, reliable tree removal or trimming?
       </p>
-      <a href="tel:+12283655787" class="btn">📞 Call 1 (228) 365-5787</a>
+      <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call 1 (228) 365-5787</a>
       <button class="btn btn-gold" id="open-panel-btn-1">Request Free Quote</button>
     </div>
 
@@ -1355,6 +1358,7 @@
         Have photos of work we completed? Submit them for review — we may feature them on the site (with your permission).
       </p>
       <form class="custom-form" action="https://formsubmit.co/scovalpar@icloud.com" method="POST" enctype="multipart/form-data" id="photo-form">
+        <input type="hidden" name="_next" value="https://thetreeservicellc.com/thank-you.html?source=photo">
         <input type="hidden" name="_subject" value="New Customer Before/After Photo Submission">
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave blank">
 
@@ -1402,6 +1406,9 @@
     <p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p>
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">Mississippi Gulf Coast</p>
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">The Tree Service, LLC · 3920 Bienville Blvd, Ocean Springs, MS 39564 · <a href="tel:+12283655787" style="color: inherit;">(228) 365-5787</a></p>
+    <p class="financing-link">
+      <a id="footer-financing-link" class="track-financing-click" href="https://l.gethearth.com/v1/r/KaFQlcME" target="_blank" rel="noopener noreferrer">Financing Available</a>
+    </p>
   </footer>
 
   <!-- Quick Quote Pop-up when user is idle -->
@@ -1410,15 +1417,15 @@
       <span class="idle-popup-badge">Quick Quote Help</span>
       <button type="button" class="idle-popup-close" id="idle-popup-close" aria-label="Close quick quote pop-up">&times;</button>
     </div>
-    <p>Need a quick tree quote or health check? Call or text <strong>1 (228) 365-5787</strong> or open the quote form.</p>
+    <p>Need a quick tree quote or health check? Call or text <strong data-dni="phone">1 (228) 365-5787</strong> or open the quote form.</p>
     <div class="idle-popup-actions">
       <button type="button" class="btn btn-gold" id="idle-open-quote">Free Quote</button>
-      <a href="tel:+12283655787" class="btn">Call Now</a>
+      <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">Call Now</a>
     </div>
   </div>
 
   <div class="sticky-cta" id="sticky-cta">
-    <a href="tel:+12283655787" class="btn">📞 Call Now</a>
+    <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call Now</a>
     <button class="btn btn-gold" id="open-panel-btn-sticky">Free Quote</button>
   </div>
 
@@ -1427,11 +1434,11 @@
   <div class="quote-panel" id="quote-panel" role="dialog" aria-modal="true" aria-labelledby="quote-title">
     <div style="max-width: 600px; margin: 0 auto; position: relative;">
       <button id="quote-close" aria-label="Close quote form" style="position: absolute; right: 0; top: -10px; font-size: 1.8rem; background: none; border: none; cursor: pointer; padding: 0.2rem 0.5rem; line-height: 1;">&times;</button>
-      <p style="background:#eef4ea;border-left:4px solid #4f9a14;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.95rem;margin-bottom:0.85rem;"><strong>No long form needed!</strong> The only thing you have to do is call us at <a href="tel:+12283655787" style="color:#0b0b0b;font-weight:700;">1 (228) 365-5787</a> and we’ll handle the rest. This form is completely optional.</p><h2 id="quote-title" style="color: var(--green-dark); text-align: center; margin-bottom: 0.75rem;">Request Free Quote &amp; Health Evaluation</h2>
+      <p style="background:#eef4ea;border-left:4px solid #4f9a14;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.95rem;margin-bottom:0.85rem;"><strong>No long form needed!</strong> The only thing you have to do is call us at <a data-dni="phone" class="track-call-click" href="tel:+12283655787" style="color:#0b0b0b;font-weight:700;">1 (228) 365-5787</a> and we’ll handle the rest. This form is completely optional.</p><h2 id="quote-title" style="color: var(--green-dark); text-align: center; margin-bottom: 0.75rem;">Request Free Quote &amp; Health Evaluation</h2>
       
       <form class="custom-form" id="quote-form" action="https://formspree.io/f/xgayvbgg" method="POST">
         <input type="hidden" name="_subject" value="FREE QUOTE & HEALTH ASSESSMENT REQUEST">
-        <input type="hidden" name="_next" value="https://thetreeservicellc.com/#anchor-thank-you">
+        <input type="hidden" name="_next" value="https://thetreeservicellc.com/thank-you.html">
         <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave blank">
 
         <div>
