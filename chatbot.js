@@ -308,7 +308,7 @@
     msgBox.scrollTop = msgBox.scrollHeight;
   }
 
-  const WEB3FORMS_KEY = 'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc';
+  const WEB3FORMS_KEY = '8068a0b8-1834-494a-a325-332c16c82288';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
