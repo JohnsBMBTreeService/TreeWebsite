@@ -243,11 +243,9 @@
     <div style="max-width: 600px; margin: 0 auto; position: relative;">
       <button id="quote-close" aria-label="Close quote form" style="position: absolute; right: 0; top: -10px; font-size: 1.8rem; background: none; border: none; cursor: pointer; padding: 0.2rem 0.5rem; line-height: 1;">&times;</button>
       <h2 id="quote-title" style="color: var(--green-dark); text-align: center; margin-bottom: 0.75rem;">Request Free D'Iberville Quote</h2>
-      <form class="custom-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="ae455f58-79aa-4dfb-8c69-cb560e6bf9dc">
-        <input type="hidden" name="subject" value="D'IBERVILLE QUOTE REQUEST">
-        <input type="hidden" name="from_name" value="The Tree Service, LLC Service - D'Iberville Page">
-        <input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+      <form class="custom-form" id="quote-form" action="https://formspree.io/f/xgayvbgg" method="POST">
+        <input type="hidden" name="_subject" value="D'IBERVILLE QUOTE REQUEST">
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
         <div><label for="q-name">Your Name *</label><input type="text" id="q-name" name="name" required placeholder="Your Name"></div>
         <div><label for="q-phone">Phone Number *</label><input type="tel" id="q-phone" name="phone" required placeholder="Phone Number"></div>
         <div><label for="q-city">City / Neighborhood *</label><input type="text" id="q-city" name="city" required value="D'Iberville" placeholder="D'Iberville, Lamey Bridge, etc."></div>
@@ -295,10 +293,10 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault(); feedback.style.display = 'none'; submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
-        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        fetch(window.formspreeRotation.next(), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) { return res.json(); })
         .then(function (data) {
-       if (data && data.success) {
+       if (data && data.ok) {
             form.reset(); $('q-city').value = "D'Iberville"; closePanel();
             if (thankYou) { thankYou.style.display = 'block'; thankYou.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
           } else { throw new Error((data && data.message) || 'Submission failed'); }
@@ -309,6 +307,7 @@
     }
   })();
   </script>
+  <script src="formspree.js" defer></script>
   <script src="chatbot.js" defer></script>
 </body>
 </html>
