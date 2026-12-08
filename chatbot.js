@@ -308,8 +308,6 @@
     msgBox.scrollTop = msgBox.scrollHeight;
   }
 
-  const WEB3FORMS_KEY = 'ae455f58-79aa-4dfb-8c69-cb560e6bf9dc';
-
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -377,18 +375,16 @@
         };
         try {
           const fd = new FormData();
-          fd.append('access_key', WEB3FORMS_KEY);
-          fd.append('subject', 'FREE QUOTE REQUEST (website chat) - ' + serviceName);
-          fd.append('from_name', 'The Tree Service, LLC Web Lead');
+          fd.append('_subject', 'FREE QUOTE REQUEST (website chat) - ' + serviceName);
           fd.append('name', name);
           fd.append('phone', phone);
           fd.append('city', city);
           fd.append('service', serviceName);
           fd.append('message', notes || '(no details)');
           if (files[0]) fd.append('attachment', files[0]);
-          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+          const res = await fetch(window.formspreeRotation.next(), { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
           const data = await res.json();
-          if (!data.success) throw new Error('send failed');
+          if (!data.ok) throw new Error('send failed');
           wrap.remove();
           addMessage('Thank you, <strong>' + esc(name) + '</strong>! Your email request for <strong>' + esc(serviceName) + '</strong>' +
             (city ? ' in ' + esc(city) : '') + (files[0] ? ' (with your photo/video)' : '') + ' was sent. We will get back to you shortly.');
