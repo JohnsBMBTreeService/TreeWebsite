@@ -213,7 +213,7 @@
   const launcher = document.createElement('button');
   launcher.id = 'tts-chat-launcher';
   launcher.type = 'button';
-  launcher.setAttribute('aria-label', 'Open quick quote helper');
+  launcher.setAttribute('aria-label', 'Open Quick Quote Help');
   launcher.innerHTML = '💬 <span>Quick Quote Help</span>';
 
   const win = document.createElement('div');
