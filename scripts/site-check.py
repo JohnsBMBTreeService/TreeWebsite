@@ -166,6 +166,21 @@ def is_utility_html(path: Path) -> bool:
     return head.startswith("google-site-verification:")
 
 
+NOINDEX_ROBOTS = re.compile(
+    r"""<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b""",
+    re.I,
+)
+
+
+def is_noindex_html(path: Path) -> bool:
+    """True when the page has <meta name="robots"> containing noindex (should not be in the sitemap)."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return bool(NOINDEX_ROBOTS.search(text))
+
+
 def iter_html_files() -> list[Path]:
     files: list[Path] = []
     for path in ROOT.rglob("*.html"):
@@ -554,7 +569,7 @@ def check_sitemap(html_files: list[Path], issues: list[Issue]) -> None:
                 )
 
     for path in html_files:
-        if is_utility_html(path):
+        if is_utility_html(path) or is_noindex_html(path):
             continue
         if path.resolve() not in sitemap_files:
             issues.append(
