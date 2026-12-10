@@ -54,6 +54,9 @@
     .sticky-cta{position:fixed;bottom:0;left:0;right:0;background:var(--green-dark);padding:.7rem 1rem;display:flex;gap:.6rem;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
     .sticky-cta .btn{flex:1;margin:0;text-align:center}
     footer{text-align:center;padding:2rem 1rem;background:var(--green-dark);color:rgba(255,255,255,.85);font-size:.9rem}
+    .financing-link { text-align: center; margin: 1rem 0 0; }
+    .financing-link a, .financing-link a:visited { color: inherit; }
+
     @media(min-width:768px){body{padding-bottom:0}.sticky-cta{display:none}}
   
     /* ===== Brand theme: black / orange / lime from the business logo ===== */
@@ -100,7 +103,7 @@
 </head>
 <body>
   <div class="logo-bar"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
-  <div class="top-bar"><a href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Quotes &amp; Health Evaluations</a></div>
+  <div class="top-bar"><a data-dni="phone" class="track-call-click" href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Quotes &amp; Health Evaluations</a></div>
   <main>
   <header>
     <div class="meta">Storm Prep • 5 min read</div>
@@ -126,20 +129,23 @@
       <p>If a tree is down on a structure or power line, call 911 and your utility first — don't touch it. For leaning trees, hanging limbs, or split trunks, get an assessment before anyone with a chainsaw starts cutting. The wrong cut on a compromised tree can cause it to fall the wrong way.</p>
 
       <p style="margin-top:1.25rem;">
-        <a href="tel:+12283655787" class="btn">📞 Get a Storm Prep Quote</a>
+        <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Get a Storm Prep Quote</a>
         <a href="blog.html" class="btn" style="background:transparent;border:2px solid var(--green);color:var(--green);">← All Articles</a>
       </p>
     </article>
   </div>
   </main>
   <div class="sticky-cta">
-    <a href="tel:+12283655787" class="btn">📞 Call Now</a>
+    <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call Now</a>
     <a href="/#tips-blog" class="btn btn-gold">Free Quote</a>
   </div>
   <footer>
     <p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p>
     <p style="margin-top:.4rem;font-size:.85rem;">Mississippi Gulf Coast</p>
     <p style="margin-top:.4rem;font-size:.85rem;">The Tree Service, LLC · 3920 Bienville Blvd, Ocean Springs, MS 39564 · <a href="tel:+12283655787" style="color: inherit;">(228) 365-5787</a></p>
+    <p class="financing-link">
+      <a id="footer-financing-link" class="track-financing-click" href="https://l.gethearth.com/v1/r/KaFQlcME" target="_blank" rel="noopener noreferrer">Financing Available</a>
+    </p>
   </footer>
   <script src="formspree.js" defer></script>
   <script src="chatbot.js" defer></script>

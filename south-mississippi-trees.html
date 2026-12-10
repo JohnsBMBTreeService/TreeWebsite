@@ -39,6 +39,9 @@
     .btn { display:inline-block; background:var(--green); color:#0b0b0b; text-decoration:none; font-weight:600; padding:0.75rem 1.35rem; border-radius:8px; margin:0.3rem; }
     .btn-gold { background:var(--gold-accent); color:#000; }
     footer { text-align:center; padding:2rem 1rem; background:var(--green-dark); color:rgba(255,255,255,0.85); font-size:0.9rem; }
+    .financing-link { text-align: center; margin: 1rem 0 0; }
+    .financing-link a, .financing-link a:visited { color: inherit; }
+
     .sticky-cta { position:fixed; bottom:0; left:0; right:0; background:var(--green-dark); padding:0.7rem 1rem; display:flex; gap:0.6rem; z-index:1000; }
     .sticky-cta .btn { flex:1; margin:0; text-align:center; padding:0.7rem 0.5rem; }
     @media (min-width:768px) { body { padding-bottom:0; } .sticky-cta { display:none; } }
@@ -93,7 +96,7 @@
 </head>
 <body>
   <div class="logo-bar"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
-  <div class="top-bar"><a href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Tree Health Evaluations</a></div>
+  <div class="top-bar"><a data-dni="phone" class="track-call-click" href="tel:+12283655787">📞 Call Now: 1 (228) 365-5787 — Free Tree Health Evaluations</a></div>
   <nav class="sub-nav" aria-label="Site navigation">
     <a href="/">← Home</a>
     <a href="tree-removal.html">Tree Removal</a>
@@ -377,7 +380,7 @@
     <div class="card" style="text-align:center;">
       <h2 style="border:none;">Need Help With a Tree on Your Property?</h2>
       <p style="color:#555;margin-bottom:0.8rem;">Whether it's a towering live oak, a leaning pine, or invasive Chinese tallow, we offer free on-site evaluations across the Mississippi Gulf Coast.</p>
-      <a href="tel:+12283655787" class="btn">📞 Call 1 (228) 365-5787</a>
+      <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call 1 (228) 365-5787</a>
       <a href="health-evaluations.html" class="btn btn-gold">Book Free Health Evaluation</a>
     </div>
   </main>
@@ -385,9 +388,12 @@
     <p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p>
     <p style="margin-top:0.4rem;font-size:0.85rem;">Mississippi Gulf Coast</p>
     <p style="margin-top:0.4rem;font-size:0.85rem;">The Tree Service, LLC · 3920 Bienville Blvd, Ocean Springs, MS 39564 · <a href="tel:+12283655787" style="color: inherit;">(228) 365-5787</a></p>
+    <p class="financing-link">
+      <a id="footer-financing-link" class="track-financing-click" href="https://l.gethearth.com/v1/r/KaFQlcME" target="_blank" rel="noopener noreferrer">Financing Available</a>
+    </p>
   </footer>
   <div class="sticky-cta">
-    <a href="tel:+12283655787" class="btn">📞 Call Now</a>
+    <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call Now</a>
     <a href="health-evaluations.html" class="btn btn-gold">Free Evaluation</a>
   </div>
   <script>

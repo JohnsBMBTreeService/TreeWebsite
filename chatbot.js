@@ -230,7 +230,7 @@
     </div>
     <div class="tts-chat-messages" id="tts-chat-messages"></div>
     <div class="tts-chat-footer">
-      <span>Prefer to talk? <a href="tel:${PHONE_RAW}" style="color:#0b0b0b;font-weight:700;">${PHONE_DISPLAY}</a></span>
+      <span>Prefer to talk? <a href="tel:${PHONE_RAW}" class="track-call-click" data-dni="phone" style="color:#0b0b0b;font-weight:700;">${PHONE_DISPLAY}</a></span>
       <button type="button" class="tts-reset-btn" id="tts-chat-reset">Start Over</button>
     </div>
   `;
@@ -292,7 +292,7 @@
     const card = addMessage(
       'We can help with <strong>' + serviceName + '</strong>!<br><br>' +
       '<strong>You do not need to fill out any forms.</strong> The only thing you have to do is give us a call — we’ll handle the rest.' +
-      '<a class="tts-call-big" href="tel:' + PHONE_RAW + '">📞 Call Us Now: ' + PHONE_DISPLAY + '</a>' +
+      '<a class="tts-call-big track-call-click" href="tel:' + PHONE_RAW + '" data-dni="phone">📞 Call Us Now: ' + PHONE_DISPLAY + '</a>' +
       '<div style="font-size:0.9rem;color:#4a5850;text-align:center;">Free estimates • No obligation • Serving the MS Gulf Coast</div>'
     );
 
@@ -320,7 +320,7 @@
     wrap.className = 'tts-optional-form';
     wrap.innerHTML =
       '<div style="font-size:0.95rem;color:#2b2b2b;"><strong>How would you like to reach us?</strong><br>' +
-      '<span style="font-size:0.88rem;">You can add photos or videos of the tree either way — or just call <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.</span></div>' +
+      '<span style="font-size:0.88rem;">You can add photos or videos of the tree either way — or just call <a href="tel:' + PHONE_RAW + '" class="track-call-click" data-dni="phone" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.</span></div>' +
       '<button type="button" class="tts-submit-btn" data-mode="email">✉️ Email</button>' +
       '<button type="button" class="tts-submit-btn" data-mode="text" style="background:#fc6c0c;color:#0b0b0b;">💬 Text</button>';
     msgBox.appendChild(wrap);
@@ -370,7 +370,7 @@
           addMessage(
             'We could not send that automatically. Please <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request: ' + serviceName) +
             '&body=' + encodeURIComponent(body) + '" style="color:#0b0b0b;font-weight:700;">tap here to email ' + EMAIL + '</a> (attach your photos or videos there), ' +
-            'or call <a href="tel:' + PHONE_RAW + '" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.'
+            'or call <a href="tel:' + PHONE_RAW + '" class="track-call-click" data-dni="phone" style="color:#0b0b0b;font-weight:700;">' + PHONE_DISPLAY + '</a>.'
           );
         };
         try {
@@ -386,8 +386,7 @@
           const data = await res.json();
           if (!data.ok) throw new Error('send failed');
           wrap.remove();
-          addMessage('Thank you, <strong>' + esc(name) + '</strong>! Your email request for <strong>' + esc(serviceName) + '</strong>' +
-            (city ? ' in ' + esc(city) : '') + (files[0] ? ' (with your photo/video)' : '') + ' was sent. We will get back to you shortly.');
+          window.location.href = 'thank-you.html';
         } catch (err) {
           mailFallback();
         }

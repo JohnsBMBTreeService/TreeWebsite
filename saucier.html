@@ -121,6 +121,9 @@
     .quote-panel.open { display: block; }
     .thank-you-card { border: 2px solid var(--gold-accent); background: linear-gradient(135deg, #eef4ea, var(--white)); text-align: center; display: none; }
     footer { text-align: center; padding: 2rem 1rem; background: var(--green-dark); color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+    .financing-link { text-align: center; margin: 1rem 0 0; }
+    .financing-link a, .financing-link a:visited { color: inherit; }
+
     @media (min-width: 768px) { body { padding-bottom: 0; } .sticky-cta { display: none; } }
     @media (max-width: 700px) { .custom-form { grid-template-columns: 1fr; } }
   
@@ -162,7 +165,7 @@
 </head>
 <body>
   <div class="logo-bar"><a href="/" aria-label="The Tree Service, LLC — Home"><img src="logo-480.webp" srcset="logo-480.webp 480w, logo-960.webp 960w" sizes="(max-width: 600px) 80vw, 360px" width="480" height="468" alt="The Tree Service, LLC logo" fetchpriority="high" decoding="async"></a></div>
-  <div class="top-bar"><a href="tel:+12283655787">📞 Saucier Tree Service: 1 (228) 365-5787 — Free Quotes</a></div>
+  <div class="top-bar"><a data-dni="phone" class="track-call-click" href="tel:+12283655787">📞 Saucier Tree Service: 1 (228) 365-5787 — Free Quotes</a></div>
   <nav class="sub-nav" aria-label="Site navigation">
     <a href="/">← Home</a>
     <a href="tree-removal.html">Tree Removal</a>
@@ -180,13 +183,13 @@
     
     <div class="card" style="text-align: center;">
       <p style="font-size: 1.15rem; font-weight: 600; color: var(--green-dark); margin-bottom: 0.9rem;">Need a free on-site tree estimate in Saucier?</p>
-      <a href="tel:+12283655787" class="btn">📞 Call 1 (228) 365-5787</a>
+      <a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call 1 (228) 365-5787</a>
       <button class="btn btn-gold" id="open-panel-btn-1">Request Saucier Quote</button>
       <a href="sms:12283655787?body=Hi%2C%20I%27m%20in%20Saucier%20and%20would%20like%20a%20free%20tree%20quote." class="btn btn-sms">💬 Text Us</a>
     </div>
     <div class="card thank-you-card" id="anchor-thank-you">
       <h2 style="color: var(--green-dark); margin-bottom: 0.5rem;">Thank You For Your Request!</h2>
-      <p style="font-size: 1.02rem; max-width: 600px; margin: 0.5rem auto 1rem; color: #333;">We’ve received your Saucier quote request and will reach out shortly. Need urgent help? Call or text <strong>1 (228) 365-5787</strong> anytime.</p>
+      <p style="font-size: 1.02rem; max-width: 600px; margin: 0.5rem auto 1rem; color: #333;">We’ve received your Saucier quote request and will reach out shortly. Need urgent help? Call or text <strong data-dni="phone">1 (228) 365-5787</strong> anytime.</p>
       <a href="/" class="btn btn-outline">Back to Home Page</a>
     </div>
     <div class="card">
@@ -225,7 +228,7 @@
       <div class="faq-item"><h3>Do you serve all of Saucier, Lizana, and North Harrison County?</h3><p>Yes. We cover Saucier, Hwy 49, Lizana, Success, and nearby Lyman, Gulfport, and Woolmarket.</p></div>
       <div class="faq-item"><h3>Can you clear storm-fallen trees blocking a long driveway?</h3><p>Yes. Text photos of the trees and the drive to 1 (228) 365-5787 and we'll tell you what we can do. If anything is touching a power line, that part is for the utility, and we'll say so up front.</p></div>
       <div class="faq-item"><h3>Are estimates in Saucier free?</h3><p>Yes. We walk your property, evaluate tree condition and access, and provide a clear, no-obligation written quote at zero cost.</p></div>
-      <div class="faq-item"><h3>Can I text photos of my trees for a quicker look?</h3><p>Yes—text photos of the tree and surrounding structures to <strong>1 (228) 365-5787</strong> anytime, and we can follow up with an on-site visit.</p></div>
+      <div class="faq-item"><h3>Can I text photos of my trees for a quicker look?</h3><p>Yes—text photos of the tree and surrounding structures to <strong data-dni="phone">1 (228) 365-5787</strong> anytime, and we can follow up with an on-site visit.</p></div>
     </div>
     <div class="card" style="text-align: center;">
       <h3 style="color: var(--green-dark); margin-bottom: 0.5rem;">Saucier &amp; Nearby Coast Cities Served</h3>
@@ -240,8 +243,11 @@
     <p>&copy; 2026 The Tree Service, LLC. All rights reserved.</p>
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">Proudly Serving Saucier &amp; the Mississippi Gulf Coast</p>
     <p style="margin-top: 0.4rem; font-size: 0.85rem;">The Tree Service, LLC · 3920 Bienville Blvd, Ocean Springs, MS 39564 · <a href="tel:+12283655787" style="color: inherit;">(228) 365-5787</a></p>
+    <p class="financing-link">
+      <a id="footer-financing-link" class="track-financing-click" href="https://l.gethearth.com/v1/r/KaFQlcME" target="_blank" rel="noopener noreferrer">Financing Available</a>
+    </p>
   </footer>
-  <div class="sticky-cta"><a href="tel:+12283655787" class="btn">📞 Call Now</a><button class="btn btn-gold" id="open-panel-btn-sticky">Free Quote</button></div>
+  <div class="sticky-cta"><a data-dni="phone" href="tel:+12283655787" class="track-call-click btn">📞 Call Now</a><button class="btn btn-gold" id="open-panel-btn-sticky">Free Quote</button></div>
   <div class="quote-backdrop" id="quote-backdrop"></div>
   <div class="quote-panel" id="quote-panel" role="dialog" aria-modal="true" aria-labelledby="quote-title">
     <div style="max-width: 600px; margin: 0 auto; position: relative;">
@@ -302,7 +308,7 @@
         .then(function (data) {
         if (data && data.ok) {
             form.reset(); $('q-city').value = 'Saucier'; closePanel();
-            if (thankYou) { thankYou.style.display = 'block'; thankYou.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            window.location.href = 'thank-you.html';
           } else { throw new Error((data && data.message) || 'Submission failed'); }
         })
         .catch(function () { feedback.textContent = 'Something went wrong sending the form. Please call or text 1 (228) 365-5787 directly.'; feedback.style.display = 'block'; })
