@@ -6,7 +6,7 @@ Run this checklist once a week so broken forms, unanswered calls, or a dead fina
 
 Test a real (or clearly labeled test) submission on each of these, and confirm a valid submit lands on `/thank-you.html`:
 
-- [ ] Homepage quote form (`index.html` quote panel → web3forms)
+- [ ] Homepage quote form (`index.html` quote panel → Formspree)
 - [ ] At least one city-page quote form (for example Biloxi or Ocean Springs)
 - [ ] At least one service-page quote form (for example Tree Removal or Emergency Tree Service)
 - [ ] Website chat email quote (optional chatbot form)
