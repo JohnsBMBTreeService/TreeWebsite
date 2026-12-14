@@ -1,3 +1,4 @@
 exclude:
   - scripts/
   - README.md
+  - docs/
