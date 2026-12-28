@@ -2,3 +2,5 @@ exclude:
   - scripts/
   - README.md
   - docs/
+include:
+  - ".well-known"
